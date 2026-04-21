@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacology PYQ Atlas — Manan Singla</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070b;--surface:#0c1018;--card:#121820;--card2:#181f28;
+  --border:#252d38;--border2:#1c242f;--text:#dde6ef;--text2:#b8c5d0;
+  --muted:#5a6a7a;--accent:#a78bfa;--accent2:#7c3aed;
+  --high:#f87171;--high2:#dc2626;--med:#fbbf24;--low:#4ade80;
+  --mcq:#86efac;--theory:#c4b5fd;--both:#93c5fd;--pbq:#fdba74;--reason:#f9a8d4;
+  --shadow:rgba(0,0,0,.6);
+  --s1:#a78bfa;--s2:#38bdf8;--s3:#fb923c;--s4:#f472b6;
+  --s5:#34d399;--s6:#facc15;--s7:#60a5fa;--s8:#f87171;
+  --s9:#a3e635;--s10:#22d3ee;--s11:#c084fc;--s12:#4ade80;
+  --s13:#fda4af;--s14:#94a3b8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(167,139,250,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.02) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 20px 80px;}
+
+/* HEADER */
+header{padding:52px 0 36px;border-bottom:1px solid var(--border);margin-bottom:32px;animation:fadeD .6s ease both;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--accent);}
+h1{font-family:'Playfair Display',serif;font-size:clamp(28px,5.5vw,56px);font-weight:900;line-height:1.06;letter-spacing:-.03em;margin-bottom:6px;}
+h1 em{font-style:italic;color:var(--med);}
+.tagline{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:12px;letter-spacing:.04em;}
+.meta-row{display:flex;gap:28px;margin-top:16px;flex-wrap:wrap;}
+.meta-item{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+.meta-item b{color:var(--text);font-size:17px;}
+.credit{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--border);letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--border2);padding:5px 14px;border-radius:4px;transition:all .2s;cursor:default;}
+.credit:hover{border-color:var(--med);color:var(--med);}
+.credit span{color:var(--high);font-size:13px;}
+
+/* SECTION BANNER */
+.section-banner{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 22px;margin-bottom:0;margin-top:22px;
+  border-radius:10px;
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:700;
+  position:relative;overflow:hidden;
+  animation:fadeU .4s ease both;
+}
+.section-banner .sbadge{font-family:'JetBrains Mono',monospace;font-size:9.5px;padding:3px 10px;border-radius:4px;letter-spacing:.08em;white-space:nowrap;}
+.section-banner .sdesc{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-left:auto;letter-spacing:.04em;}
+
+.s-1{background:linear-gradient(135deg,rgba(167,139,250,.12),rgba(167,139,250,.04));border:1px solid rgba(167,139,250,.22);}
+.s-1 .sbadge{background:rgba(167,139,250,.18);border:1px solid rgba(167,139,250,.3);color:var(--s1);}
+.s-2{background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(56,189,248,.04));border:1px solid rgba(56,189,248,.22);}
+.s-2 .sbadge{background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.3);color:var(--s2);}
+.s-3{background:linear-gradient(135deg,rgba(251,146,60,.12),rgba(251,146,60,.04));border:1px solid rgba(251,146,60,.22);}
+.s-3 .sbadge{background:rgba(251,146,60,.18);border:1px solid rgba(251,146,60,.3);color:var(--s3);}
+.s-4{background:linear-gradient(135deg,rgba(244,114,182,.12),rgba(244,114,182,.04));border:1px solid rgba(244,114,182,.22);}
+.s-4 .sbadge{background:rgba(244,114,182,.18);border:1px solid rgba(244,114,182,.3);color:var(--s4);}
+.s-5{background:linear-gradient(135deg,rgba(52,211,153,.12),rgba(52,211,153,.04));border:1px solid rgba(52,211,153,.22);}
+.s-5 .sbadge{background:rgba(52,211,153,.18);border:1px solid rgba(52,211,153,.3);color:var(--s5);}
+.s-6{background:linear-gradient(135deg,rgba(250,204,21,.12),rgba(250,204,21,.04));border:1px solid rgba(250,204,21,.22);}
+.s-6 .sbadge{background:rgba(250,204,21,.18);border:1px solid rgba(250,204,21,.3);color:var(--s6);}
+.s-7{background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(96,165,250,.04));border:1px solid rgba(96,165,250,.22);}
+.s-7 .sbadge{background:rgba(96,165,250,.18);border:1px solid rgba(96,165,250,.3);color:var(--s7);}
+.s-8{background:linear-gradient(135deg,rgba(248,113,113,.12),rgba(248,113,113,.04));border:1px solid rgba(248,113,113,.22);}
+.s-8 .sbadge{background:rgba(248,113,113,.18);border:1px solid rgba(248,113,113,.3);color:var(--s8);}
+.s-9{background:linear-gradient(135deg,rgba(163,230,53,.12),rgba(163,230,53,.04));border:1px solid rgba(163,230,53,.22);}
+.s-9 .sbadge{background:rgba(163,230,53,.18);border:1px solid rgba(163,230,53,.3);color:var(--s9);}
+.s-10{background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(34,211,238,.04));border:1px solid rgba(34,211,238,.22);}
+.s-10 .sbadge{background:rgba(34,211,238,.18);border:1px solid rgba(34,211,238,.3);color:var(--s10);}
+.s-11{background:linear-gradient(135deg,rgba(192,132,252,.12),rgba(192,132,252,.04));border:1px solid rgba(192,132,252,.22);}
+.s-11 .sbadge{background:rgba(192,132,252,.18);border:1px solid rgba(192,132,252,.3);color:var(--s11);}
+.s-12{background:linear-gradient(135deg,rgba(74,222,128,.12),rgba(74,222,128,.04));border:1px solid rgba(74,222,128,.22);}
+.s-12 .sbadge{background:rgba(74,222,128,.18);border:1px solid rgba(74,222,128,.3);color:var(--s12);}
+.s-13{background:linear-gradient(135deg,rgba(253,164,175,.12),rgba(253,164,175,.04));border:1px solid rgba(253,164,175,.22);}
+.s-13 .sbadge{background:rgba(253,164,175,.18);border:1px solid rgba(253,164,175,.3);color:var(--s13);}
+.s-14{background:linear-gradient(135deg,rgba(148,163,184,.12),rgba(148,163,184,.04));border:1px solid rgba(148,163,184,.22);}
+.s-14 .sbadge{background:rgba(148,163,184,.18);border:1px solid rgba(148,163,184,.3);color:var(--s14);}
+
+/* CHAPTER LABEL */
+.chapter-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--accent);letter-spacing:.18em;text-transform:uppercase;
+  padding:22px 0 8px;border-bottom:1px solid var(--border2);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.chapter-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent);}
+
+/* LEGEND */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;font-family:'JetBrains Mono',monospace;font-size:10px;animation:fadeD .6s .1s ease both;}
+.leg{display:flex;align-items:center;gap:5px;color:var(--muted);}
+.dot{width:7px;height:7px;border-radius:50%;}
+.dot-h{background:var(--high);}
+.dot-m{background:var(--med);}
+.dot-l{background:var(--low);}
+.badge{padding:2px 7px;border-radius:3px;font-size:8.5px;font-weight:600;letter-spacing:.06em;}
+.b-theory{background:rgba(196,181,253,.13);color:var(--theory);border:1px solid rgba(196,181,253,.18);}
+.b-mcq{background:rgba(134,239,172,.1);color:var(--mcq);border:1px solid rgba(134,239,172,.16);}
+.b-both{background:rgba(147,197,253,.1);color:var(--both);border:1px solid rgba(147,197,253,.16);}
+.b-pbq{background:rgba(253,186,116,.1);color:var(--pbq);border:1px solid rgba(253,186,116,.16);}
+.b-reason{background:rgba(249,168,212,.1);color:var(--reason);border:1px solid rgba(249,168,212,.16);}
+.b-high{background:rgba(248,113,113,.16);color:var(--high);border:1px solid rgba(248,113,113,.24);}
+.b-med{background:rgba(251,191,36,.12);color:var(--med);border:1px solid rgba(251,191,36,.2);}
+.b-low{background:rgba(74,222,128,.08);color:var(--low);border:1px solid rgba(74,222,128,.14);}
+
+/* CONTROLS */
+.controls{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:50;background:rgba(6,7,11,.93);backdrop-filter:blur(14px);padding:13px 0;border-bottom:1px solid var(--border2);margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;margin-bottom:28px;}
+.search-wrap{position:relative;flex:1;min-width:240px;}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;}
+#searchBox{width:100%;padding:10px 14px 10px 38px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;transition:border-color .2s;}
+#searchBox:focus{border-color:var(--accent);}
+#searchBox::placeholder{color:var(--muted);}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.chip{font-family:'JetBrains Mono',monospace;font-size:10px;padding:7px 12px;border-radius:6px;border:1px solid var(--border2);background:var(--card);color:var(--muted);cursor:pointer;transition:all .17s;letter-spacing:.03em;white-space:nowrap;}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip.on{background:rgba(167,139,250,.1);border-color:var(--accent);color:var(--accent);}
+.chip.on-h{background:rgba(248,113,113,.1);border-color:var(--high);color:var(--high);}
+.chip.on-m{background:rgba(251,191,36,.1);border-color:var(--med);color:var(--med);}
+.chip.on-l{background:rgba(74,222,128,.07);border-color:var(--low);color:var(--low);}
+
+/* CHAPTER WRAP */
+.chapter-wrap{margin-bottom:28px;animation:fadeU .4s ease both;}
+.chapter-head{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;padding:13px 16px;background:var(--surface);border:1px solid var(--border);border-radius:9px;transition:all .2s;margin-bottom:0;}
+.chapter-head:hover{border-color:rgba(167,139,250,.3);background:var(--card);}
+.ch-badge{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 8px;border-radius:4px;background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.16);color:var(--accent);letter-spacing:.08em;white-space:nowrap;}
+.ch-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text);flex:1;}
+.ch-count{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);border:1px solid var(--border2);background:var(--card);padding:3px 9px;border-radius:10px;white-space:nowrap;}
+.chevron{color:var(--muted);font-size:10px;transition:transform .22s;}
+.chapter-wrap.closed .chevron{transform:rotate(-90deg);}
+.chapter-wrap.closed .topics-list{display:none;}
+.topics-list{padding:12px 2px 4px;display:flex;flex-direction:column;gap:9px;}
+
+/* TOPIC CARD */
+.topic-card{background:var(--card);border:1px solid var(--border2);border-radius:8px;overflow:hidden;transition:all .2s;position:relative;}
+.topic-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:8px 0 0 8px;}
+.topic-card.h::before{background:var(--high);box-shadow:0 0 10px rgba(248,113,113,.35);}
+.topic-card.m::before{background:var(--med);}
+.topic-card.l::before{background:var(--low);}
+.topic-card.h{border-color:rgba(248,113,113,.15);}
+.topic-card:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,0,0,.45);}
+.topic-card.h:hover{box-shadow:0 8px 26px rgba(248,113,113,.1);}
+
+.topic-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px 9px 20px;cursor:pointer;}
+.topic-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--text);line-height:1.35;flex:1;}
+.topic-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.yield-b{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.1em;padding:3px 8px;border-radius:4px;}
+.freq-row{display:flex;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);}
+.freq-dots{display:flex;gap:2px;}
+.fd{width:4px;height:4px;border-radius:50%;background:var(--border);}
+.fd.on{background:var(--accent);}
+.fd.on-h{background:var(--high);}
+.topic-meta{padding:0 16px 9px 20px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+
+.topic-body{border-top:1px solid var(--border2);background:var(--card2);display:none;}
+.topic-body.open{display:block;}
+.q-list{padding:11px 16px 13px 16px;display:flex;flex-direction:column;gap:6px;}
+.q-item{background:rgba(255,255,255,.018);border:1px solid var(--border2);border-radius:5px;padding:9px 13px;font-size:13px;color:var(--text2);line-height:1.5;transition:background .15s;}
+.q-item:hover{background:rgba(167,139,250,.025);}
+.qtext{display:block;margin-bottom:6px;font-style:italic;}
+.q-tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.q-marks{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--muted);border:1px solid var(--border2);padding:2px 7px;border-radius:3px;white-space:nowrap;}
+.q-paper{font-family:'JetBrains Mono',monospace;font-size:8.5px;color:var(--accent);background:rgba(167,139,250,.07);border:1px solid rgba(167,139,250,.14);padding:2px 7px;border-radius:3px;white-space:nowrap;}
+
+.topic-toggle{width:100%;text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);padding:6px;border-top:1px solid var(--border2);cursor:pointer;background:transparent;border-left:none;border-right:none;border-bottom:none;border-radius:0 0 8px 8px;transition:all .15s;letter-spacing:.04em;}
+.topic-toggle:hover{background:rgba(167,139,250,.05);color:var(--accent);}
+
+.empty{text-align:center;padding:52px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:none;}
+
+/* FOOTER */
+.footer-credit{text-align:center;margin-top:64px;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--border);letter-spacing:.05em;}
+.footer-credit span{color:var(--med);}
+.footer-credit small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;font-style:normal;color:var(--border2);margin-top:4px;letter-spacing:.08em;}
+
+/* ANIMATIONS */
+@keyframes fadeD{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeU{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+@media(max-width:600px){.filter-row{overflow-x:auto;padding-bottom:4px;}.meta-row{gap:14px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">MMU Mullana · M.B.B.S 2nd Prof · Pharmacology PYQ</div>
+  <h1>Pharmacology <em>Atlas</em></h1>
+  <div class="tagline">KD Tripathi 8th Ed. Structure · Every Exact Question Preserved · All Papers Mapped · Complete 14-Section Coverage</div>
+  <div class="meta-row">
+    <div class="meta-item"><b>14</b> Sections</div>
+    <div class="meta-item"><b>69</b> Chapters</div>
+    <div class="meta-item"><b>100+</b> Topics</div>
+    <div class="meta-item"><b>400+</b> Questions</div>
+  </div>
+  <div class="credit">Made with precision by <span>✦</span> Manan Singla</div>
+</header>
+
+<div class="legend">
+  <div class="leg"><div class="dot dot-h"></div>HIGH Yield</div>
+  <div class="leg"><div class="dot dot-m"></div>MED Yield</div>
+  <div class="leg"><div class="dot dot-l"></div>LOW Yield</div>
+  <div class="leg"><span class="badge b-theory">THEORY</span></div>
+  <div class="leg"><span class="badge b-mcq">MCQ</span></div>
+  <div class="leg"><span class="badge b-both">BOTH</span></div>
+  <div class="leg"><span class="badge b-pbq">PBQ</span>Problem Based</div>
+  <div class="leg"><span class="badge b-reason">REASON</span>Explain Why</div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <div class="search-icon">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+    <input type="search" id="searchBox" placeholder="Search topics, drugs, exact questions..." oninput="applyFilters()">
+  </div>
+  <div class="filter-row" id="yF">
+    <div class="chip on" data-y="ALL" onclick="setY('ALL',this)">ALL</div>
+    <div class="chip" data-y="h" onclick="setY('h',this)">🔴 HIGH</div>
+    <div class="chip" data-y="m" onclick="setY('m',this)">🟡 MED</div>
+    <div class="chip" data-y="l" onclick="setY('l',this)">🟢 LOW</div>
+  </div>
+  <div class="filter-row" id="tF">
+    <div class="chip on" data-t="ALL" onclick="setT('ALL',this)">ALL TYPE</div>
+    <div class="chip" data-t="THEORY" onclick="setT('THEORY',this)">THEORY</div>
+    <div class="chip" data-t="MCQ" onclick="setT('MCQ',this)">MCQ</div>
+    <div class="chip" data-t="BOTH" onclick="setT('BOTH',this)">BOTH</div>
+    <div class="chip" data-t="PBQ" onclick="setT('PBQ',this)">PBQ</div>
+    <div class="chip" data-t="REASON" onclick="setT('REASON',this)">REASON</div>
+  </div>
+</div>
+
+<div id="atlas"></div>
+<div class="empty" id="emptyMsg">No topics match your search or filters.</div>
+<div class="footer-credit">Crafted with precision by <span>Manan Singla</span><small>MMU MULLANA · 2ND PROF PHARMACOLOGY · KD TRIPATHI 8TH ED.</small></div>
+
+</div>
+
+<script>
+const DATA = [
+// ═══════════════════════════════════════════════════
+// SECTION 1 — General Pharmacological Principles
+// ═══════════════════════════════════════════════════
+{
+  section:"📗 SECTION 1 — General Pharmacological Principles",
+  sectionShort:"General Pharmacological Principles",
+  sectionCls:"s-1",
+  sectionNum:1,
+  chapters:[
+    {
+      ch:"Ch. 1 — Introduction, Routes of Drug Administration",
+      topics:[
+        {name:"Route of Administration",yield:"m",type:"MCQ",freq:2,qs:[
+          {q:"In addition to slow IV infusion, which route allows titration of dose with response? (c) Inhalation.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+          {q:"An 'orphan drug' is: (c) A drug needed for treatment or prevention of a rare disease.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 2 — Pharmacokinetics: Membrane Transport, Absorption and Distribution",
+      topics:[
+        {name:"Bioavailability",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Write short notes on: (a) Bioavailability.",marks:"2 marks — Short Note",paper:"6823/170"},
+          {q:"Write short notes on: (a) Bioavailability.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Write short notes on: (b) Half life.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Describe briefly: Zero order versus first order kinetics.",marks:"2 marks — Brief Note",paper:"6833/170"},
+        ]},
+        {name:"Pharmacokinetics — Distribution, Clearance, First Pass",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Write short notes on: (b) Drug distribution.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Write short notes on: (b) Clearance.",marks:"2 marks — Short Note",paper:"6823/180"},
+          {q:"Write short notes on: (c) First pass metabolism.",marks:"2 marks — Short Note",paper:"6823/180"},
+          {q:"Describe briefly: (a) Clinical significance of therapeutic drug monitoring.",marks:"2 marks — Brief Note",paper:"6833/170"},
+          {q:"Which of the following is False about First order kinetics? (b) Rate of elimination is constant.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 3 — Pharmacokinetics: Metabolism and Excretion of Drugs, Kinetics of Elimination",
+      topics:[
+        {name:"Prodrugs & Drug Metabolism",yield:"m",type:"BOTH",freq:3,qs:[
+          {q:"Describe clinical significance of: (a) Prodrug. (b) CYP enzyme inhibitors.",marks:"2 marks each — Brief Note",paper:"6833/170/ZZZ/139"},
+          {q:"Which of the following is not a prodrug? (b) Captopril.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/139"},
+          {q:"Which of the following drugs is an enzyme inducer? (c) Rifampicin.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+        ]},
+        {name:"Urinary pH Change in Poisoning",yield:"m",type:"BOTH",freq:2,qs:[
+          {q:"Explain why: (a) Urinary pH should be changed in certain drug poisonings.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Alkaline diuresis is done for treatment of poisoning due to: (c) Phenobarbitone.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 4 — Pharmacodynamics: Mechanism of Drug Action; Receptor Pharmacology",
+      topics:[
+        {name:"Receptors & Drug Antagonism",yield:"h",type:"BOTH",freq:3,qs:[
+          {q:"Define receptor and discuss various types of receptors along with suitable examples. Compare and contrast various types of drug antagonism.",marks:"4+4=8 marks — Long Answer",paper:"6833/80/ZZZ/352"},
+          {q:"Write short notes on: (a) G-proteins.",marks:"2 marks — Short Note",paper:"6823/180"},
+          {q:"Write short notes on: (a) Physiological antagonism.",marks:"2 marks — Short Note",paper:"6823/50"},
+        ]},
+        {name:"Drug Potency & Efficacy",yield:"l",type:"MCQ",freq:1,qs:[
+          {q:"Drug A in dose 50 mg produces same diuresis as 500 mg of drug B. This means: (b) Drug A is more potent than drug B.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 5 — Aspects of Pharmacotherapy, Clinical Pharmacology and Drug Development",
+      topics:[
+        {name:"Factors Affecting Drug Response (Age, Gender, Genetics)",yield:"h",type:"BOTH",freq:3,qs:[
+          {q:"Discuss how the following affect drug effects or responses: (a) Age, gender and diseases (b) Drug interaction (c) Genetics and environmental factors like smoking and alcoholism.",marks:"6 marks — Long Answer",paper:"6823/200"},
+          {q:"Describe clinical significance of: (c) Teratogenic drugs. (d) Renal tubular secretion of drugs.",marks:"2 marks each — Brief Note",paper:"6833/170/ZZZ/139"},
+          {q:"The pharmacokinetics of drugs in neonate differs from that in adults because of their: (c) Underdeveloped tubular transport mechanism.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+        {name:"Therapeutic Index & Essential Drugs",yield:"m",type:"THEORY",freq:2,qs:[
+          {q:"Write short notes on: (c) Therapeutic index.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Write short notes on: (a) Essential drugs.",marks:"2 marks — Short Note",paper:"6823/200"},
+        ]},
+        {name:"Targeted Drug Delivery",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Discuss briefly: (d) Targeted drug delivery.",marks:"2 marks — Brief Note",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 6 — Adverse Drug Effects",
+      topics:[
+        {name:"Pharmacovigilance & Iatrogenic Disease",yield:"m",type:"THEORY",freq:3,qs:[
+          {q:"Discuss briefly: (a) Importance of pharmacovigilance.",marks:"2 marks — Brief Note",paper:"6833/80/ZZZ/352"},
+          {q:"Write short notes on: (c) Iatrogenic disease.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Describe briefly: (b) Pharmacovigilance.",marks:"2 marks — Brief Note",paper:"6833/170"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 2 — Drugs Acting on Autonomic Nervous System
+// ═══════════════════════════════════════════════════
+{
+  section:"📘 SECTION 2 — Drugs Acting on Autonomic Nervous System",
+  sectionShort:"Autonomic Nervous System",
+  sectionCls:"s-2",
+  sectionNum:2,
+  chapters:[
+    {
+      ch:"Ch. 7 — Cholinergic System and Drugs",
+      topics:[
+        {name:"Organophosphate Poisoning & Pralidoxime",yield:"h",type:"BOTH",freq:8,qs:[
+          {q:"Write treatment of: (c) O-P poisoning.",marks:"2 marks — Short Answer",paper:"6823/170"},
+          {q:"Explain why: (a) Pralidoxime is used in organophosphate poisoning.",marks:"2 marks — Reason",paper:"6823/170"},
+          {q:"Write briefly on: (a) Treatment of organophosphate poisoning.",marks:"3 marks — Brief Note",paper:"6823/200"},
+          {q:"Discuss briefly: (a) Anticholinergics in pre-anaesthetic medication.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (a) Atropine is used in organophosphorus poisoning.",marks:"2 marks — Reason",paper:"6823/180"},
+          {q:"Pharmacological basis: (b) Pralidoxime is ineffective as antidote to carbamate anticholinesterase.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Write down Pharmacotherapy of: (a) Organophosphate poisoning.",marks:"5 marks — Long Answer",paper:"6833/60/ZZZ/171"},
+          {q:"A 45-year-old male gardener spraying insecticide develops miosis, bradycardia, sweating, vomiting… (a) Appropriate diagnosis. (b) Medical management. (c) Specific antidote.",marks:"1+3+1=5 marks — PBQ",paper:"6834/170/ZZZ/147"},
+        ]},
+        {name:"Anticholinergic Drugs (Atropine)",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Enumerate: (a) Therapeutic uses of anticholinergic drugs.",marks:"3 marks — Short Answer",paper:"6823/50"},
+          {q:"Explain why: (c) Use of Ipratropium in COPD.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (a) Atropine preferred for children for testing error of refraction.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Which of the following M₂ receptor stimulation causes: (d) Decrease in cardiac force of contraction.",marks:"1 mark — MCQ",paper:"6833/80"},
+          {q:"Atropine produces all actions EXCEPT: (d) Urinary incontinence.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+        {name:"Myasthenia Gravis & Anticholinesterases",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Discuss briefly: (c) Pyridostigmine in myasthenia gravis.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Write down Pharmacotherapy of: (c) Myasthenia Gravis.",marks:"5 marks — Long Answer",paper:"6833/170/ZZZ/87"},
+          {q:"A 55-year-old female with Myasthenia gravis on anticholinesterase drug therapy presents with rapid onset weakness… (a) Cause of symptoms? (b) Drug for diagnosis? (c) Other uses of anticholinesterase drugs?",marks:"2+1+2=5 marks — PBQ",paper:"6833/80/ZZZ/352"},
+          {q:"Discuss briefly: (b) Enzyme ageing.",marks:"5 marks — Short Answer",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 8 — Anticholinergic Drugs and Drugs Acting on Autonomic Ganglia",
+      topics:[
+        {name:"Anticholinergic (Cross-ref Ch.7)",yield:"m",type:"THEORY",freq:1,qs:[
+          {q:"Cross-reference with Ch. 7 — Atropine and anticholinergic questions are listed there.",marks:"See Ch. 7",paper:"See above"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 9 — Adrenergic System and Drugs",
+      topics:[
+        {name:"Adrenaline (Epinephrine) in Anaphylaxis",yield:"h",type:"BOTH",freq:6,qs:[
+          {q:"Explain why: (a) Adrenaline is used in anaphylactic shock.",marks:"2 marks — Reason",paper:"6823/50"},
+          {q:"Pharmacological basis for: (b) Use of adrenaline in anaphylactic shock.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Write treatment of: (a) Anaphylactic shock.",marks:"2 marks — Short Answer",paper:"6823/50"},
+          {q:"Give pharmacotherapy of: (a) Anaphylactic shock.",marks:"2 marks — Short Answer",paper:"6824/70"},
+          {q:"In a 40-year-old patient, adrenaline is added to local anaesthetics. Rationale: (a) Adrenaline delays removal of LA from site.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+          {q:"A sympathomimetic amine that acts almost exclusively by releasing noradrenaline: (d) Tyramine.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+        ]},
+        {name:"Beta Blockers (Propranolol + Classification)",yield:"h",type:"BOTH",freq:8,qs:[
+          {q:"Enumerate: (a) Therapeutic uses of propranolol.",marks:"3 marks — Short Answer",paper:"6823/170"},
+          {q:"(b) Non-cardiovascular indications of β blockers.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Classify beta blockers. Discuss briefly therapeutic uses of beta blockers.",marks:"4 marks — Short Answer",paper:"6823/200"},
+          {q:"Write short notes on: (a) Therapeutic uses of beta blockers.",marks:"2 marks — Short Note",paper:"6823/180"},
+          {q:"Pharmacological basis for: (c) Use of β blockers in thyrotoxicosis.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (b) Non-selective beta blockers are contraindicated in bronchial asthma.",marks:"2 marks — Reason",paper:"6824/200"},
+          {q:"Which beta blocker has intrinsic sympathomimetic activity? (c) Pindolol.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"Write down use and adverse effects of beta blockers.",marks:"2+2=4 marks — Short Answer",paper:"6824/70"},
+        ]},
+        {name:"Nasal Decongestants",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Write short notes on: (b) Nasal decongestant.",marks:"2 marks — Short Note",paper:"6823/50"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 10 — Antiadrenergic Drugs and Drugs for Glaucoma",
+      topics:[
+        {name:"Alpha Blockers",yield:"m",type:"BOTH",freq:3,qs:[
+          {q:"Enumerate: (c) Uses of α blockers.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Subtype-selective alpha-1 blockers such as tamsulosin are efficacious in: (c) Benign prostatic hyperplasia.",marks:"1 mark — MCQ",paper:"6834/80"},
+          {q:"The selective α₂ adrenoceptor antagonist is: (c) Yohimbine.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+        {name:"Glaucoma Management",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Write treatment of: (d) Angle closure glaucoma.",marks:"2 marks — Short Answer",paper:"6823/170"},
+          {q:"Write short notes on: (a) Management of open angle glaucoma.",marks:"3 marks — Short Note",paper:"6823/200"},
+          {q:"Explain why: (a) Timolol over pilocarpine in glaucoma.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"A 45-year-old male with open angle glaucoma — (a) First line pharmacotherapy. (b) Therapeutic status of miotics. (c) MOA of carbonic anhydrase inhibitors.",marks:"2+1+2=5 marks — PBQ",paper:"6833/170/ZZZ/139"},
+        ]},
+        {name:"Dipivefrine & Brimonidine",yield:"m",type:"REASON",freq:2,qs:[
+          {q:"Explain why: (b) Brimonidine eye drops are used in glaucoma.",marks:"2 marks — Reason",paper:"6823/170"},
+          {q:"Explain why: (b) Dipivefrine is used in glaucoma.",marks:"2 marks — Reason",paper:"6823/50"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 3 — Autacoids and Related Drugs
+// ═══════════════════════════════════════════════════
+{
+  section:"📙 SECTION 3 — Autacoids and Related Drugs",
+  sectionShort:"Autacoids and Related Drugs",
+  sectionCls:"s-3",
+  sectionNum:3,
+  chapters:[
+    {
+      ch:"Ch. 11 — Histamine and Antihistaminics",
+      topics:[
+        {name:"Antihistamines (H1 Blockers)",yield:"h",type:"BOTH",freq:6,qs:[
+          {q:"Write short notes on: (b) Uses of antihistamines.",marks:"2 marks — Short Note",paper:"6823/170"},
+          {q:"Write short notes on: (b) Antitussives.",marks:"2 marks — Short Note",paper:"6823/180"},
+          {q:"Which antihistaminic causes weight gain? (b) Cyproheptadine.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"Which drug has highest anticholinergic property among antihistaminics? (b) Promethazine.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+          {q:"A taxi driver with seasonal allergic rhinitis — (a) Drug of choice? (b) Drug for prophylaxis? (c) Adverse effects of anti-allergic drugs?",marks:"1+2+2=5 marks — PBQ",paper:"6833/170/ZZZ/87"},
+          {q:"Which is the most suitable drug for motion sickness? (a) Promethazine.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 12 — 5-Hydroxytryptamine, its Antagonists and Drug Therapy of Migraine",
+      topics:[
+        {name:"Migraine",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Write short notes on: (a) Management of acute attack of migraine.",marks:"3 marks — Short Note",paper:"6823/200"},
+          {q:"A 30-year-old male with migraine — not relieved by paracetamol. (a) Drug therapy. (b) Precautions. (c) Preventive medications.",marks:"2+1+2=5 marks — PBQ",paper:"6833/170/ZZZ/139"},
+          {q:"A 36-year-old lady with unilateral pulsatile headache every 1-2 weeks. (a) Drug of choice. (b) Adverse effects. (c) Prophylaxis drugs.",marks:"1+2+2=5 marks — PBQ",paper:"6833/170/ZZZ/87"},
+          {q:"Which drug is used for treating acute attack of migraine? (c) Rizatriptan.",marks:"1 mark — MCQ",paper:"6833/80"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 13 — Prostaglandins, Leukotrienes (Eicosanoids) and Platelet Activating Factor",
+      topics:[
+        {name:"Prostaglandins & Eicosanoids",yield:"m",type:"BOTH",freq:3,qs:[
+          {q:"Write short notes on: (c) Therapeutic applications of prostaglandin analogues.",marks:"5 marks — Short Answer",paper:"6833/80"},
+          {q:"Which eicosanoid is generated through the lipoxygenase pathway? (c) Leukotriene C4.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+          {q:"Dysmenorrhoea is associated with excess production of: (b) Prostaglandin.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 14 — Nonsteroidal Antiinflammatory Drugs and Antipyretic-Analgesics",
+      topics:[
+        {name:"Aspirin (Salicylates)",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Enumerate NSAID. Write M.O.A. of aspirin.",marks:"2+2=4 marks — Long Answer",paper:"6823/50"},
+          {q:"Write short notes on: (c) Adverse effects of aspirin.",marks:"2 marks — Short Note",paper:"6823/50"},
+          {q:"Write short notes on: (b) Uses of NSAID.",marks:"2 marks — Short Note",paper:"6823/170"},
+          {q:"Low dose aspirin is used for: (c) Anti-platelet effect.",marks:"1 mark — MCQ",paper:"6834/170"},
+          {q:"Choose the action of aspirin requiring the lowest dose: (d) Antiplatelet aggregatory.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+          {q:"Which drug inhibits cyclooxygenase in brain but not at peripheral sites? (b) Paracetamol.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+          {q:"Explain why: Warfarin should be avoided in patients using aspirin.",marks:"2 marks — Reason",paper:"6824/200"},
+        ]},
+        {name:"Paracetamol Poisoning",yield:"h",type:"BOTH",freq:3,qs:[
+          {q:"Write down Pharmacotherapy of: (b) Paracetamol Poisoning.",marks:"5 marks — Long Answer",paper:"6833/170/ZZZ/87"},
+          {q:"The antidote for paracetamol poisoning is: (b) N-acetylcysteine.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"Pediatric formulation of nimesulide is banned in India — explain why.",marks:"2 marks — Reason",paper:"6823/180"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 15 — Antirheumatoid and Antigout Drugs",
+      topics:[
+        {name:"Gout Pharmacotherapy",yield:"m",type:"BOTH",freq:3,qs:[
+          {q:"Write treatment of: (d) Acute gout.",marks:"2 marks — Short Answer",paper:"6823/50"},
+          {q:"Select the drug used in chronic gout but not uricosuric: (d) Allopurinol.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+          {q:"Write treatment of: (b) Benign prostatic hyperplasia.",marks:"2 marks — Short Answer",paper:"6823/50"},
+        ]},
+        {name:"Rheumatoid Arthritis (DMARDs)",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Describe management of: (b) Rheumatoid arthritis.",marks:"2 marks — Brief Note",paper:"6823/180"},
+          {q:"Write short notes on: (d) Penicillamine.",marks:"5 marks — Short Answer",paper:"6833/80"},
+          {q:"Write short notes on: (a) d-Penicillamine.",marks:"2 marks — Short Note",paper:"6823/50"},
+          {q:"A 65-year-old man with rheumatoid arthritis + gastric ulcer history. (a) First line pharmacotherapy. (b) Disease modifying drugs. (c) Precautions.",marks:"2+2+1=5 marks — PBQ",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 4 — Respiratory System Drugs
+// ═══════════════════════════════════════════════════
+{
+  section:"📕 SECTION 4 — Respiratory System Drugs",
+  sectionShort:"Respiratory System Drugs",
+  sectionCls:"s-4",
+  sectionNum:4,
+  chapters:[
+    {
+      ch:"Ch. 16 — Drugs for Cough and Bronchial Asthma",
+      topics:[
+        {name:"Bronchial Asthma & Status Asthmaticus",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Write treatment of: Status asthmaticus.",marks:"2 marks — Short Answer",paper:"6823/180"},
+          {q:"Adverse effects of theophylline.",marks:"2 marks — Short Note",paper:"6823/50"},
+          {q:"Write short notes on: (b) Leukotriene antagonists.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Write short notes on: (c) Montelukast.",marks:"2 marks — Short Note",paper:"6823/50"},
+          {q:"Write down Pharmacotherapy of: (a) Status Asthmaticus.",marks:"5 marks — Long Answer",paper:"6833/170/ZZZ/87"},
+          {q:"A 28-year-old with status asthmaticus. (a) Manage. (b) Role of sympathomimetics. (c) ADRs of sympathomimetics.",marks:"2+1+2=5 marks — PBQ",paper:"6833/80"},
+          {q:"Beta-2 agonists produce all adverse effects EXCEPT: (b) Hypoglycemia.",marks:"1 mark — MCQ",paper:"6833/80"},
+        ]},
+        {name:"Antitussives",yield:"m",type:"BOTH",freq:2,qs:[
+          {q:"Write short notes on: (b) Antitussives.",marks:"2 marks — Short Note",paper:"6823/180"},
+          {q:"All are bronchodilators EXCEPT: (d) Fluticasone.",marks:"1 mark — MCQ",paper:"6833/80"},
+        ]},
+        {name:"COPD",yield:"m",type:"BOTH",freq:2,qs:[
+          {q:"Explain why: (c) Use of Ipratropium in COPD.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"A 55-year-old with COPD on ipratropium + salbutamol — angina. Which antianginal can/cannot be used?",marks:"5 marks — PBQ",paper:"6833/170/ZZZ/87"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 5 — Hormones and Related Drugs
+// ═══════════════════════════════════════════════════
+{
+  section:"📒 SECTION 5 — Hormones and Related Drugs",
+  sectionShort:"Hormones and Related Drugs",
+  sectionCls:"s-5",
+  sectionNum:5,
+  chapters:[
+    {
+      ch:"Ch. 17 — Anterior Pituitary Hormones",
+      topics:[
+        {name:"Growth Hormone",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Write short notes on: (c) Uses of growth hormone.",marks:"3 marks — Short Note",paper:"6834/170/ZZZ/147"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 18 — Thyroid Hormone and Thyroid Inhibitors",
+      topics:[
+        {name:"Thyroid Drugs & Hyperthyroidism",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Pharmacological basis for: (c) Use of β blockers in thyrotoxicosis.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Write short notes on: (b) Carbimazole.",marks:"2 marks — Short Note",paper:"6824/170"},
+          {q:"Write short notes on: (b) Vitamin A.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"A 35-year-old female, 12 weeks pregnant — newly diagnosed hyperthyroidism. (a) Most appropriate drug. (b) Rationale. (c) Classify drugs for hyperthyroidism.",marks:"1+2+2=5 marks — PBQ",paper:"6834/170/ZZZ/147"},
+          {q:"Write short notes on: (c) Drugs used for Thyrotoxic crisis.",marks:"3 marks — Short Note",paper:"6834/80"},
+        ]},
+        {name:"Radioactive Iodine",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Write short notes on: (b) Vitamin A / (c) Radio-active iodine.",marks:"2 marks each — Short Note",paper:"6824/200"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 19 — Insulin, Oral Hypoglycaemic Drugs and Glucagon",
+      topics:[
+        {name:"Insulin & Diabetic Management",yield:"h",type:"BOTH",freq:8,qs:[
+          {q:"Write briefly: (c) Human insulins.",marks:"2 marks — Brief Note",paper:"6824/170"},
+          {q:"A 58-year-old type II DM on insulin detemir — high post-prandial sugar. (a) Which agent to add and why? (b) ADRs of insulin. (c) Lifestyle modifications.",marks:"2+2+1=5 marks — PBQ",paper:"6834/170/ZZZ/147"},
+          {q:"Write briefly on: (c) Oral antidiabetic agents.",marks:"2 marks — Brief Note",paper:"6824/50"},
+          {q:"Write briefly on: (b) Oral antidiabetic drugs.",marks:"3 marks — Short Note",paper:"6834/80"},
+          {q:"Write down the adverse drug reactions and drug-drug interactions of OHAs.",marks:"2 marks — Short Answer",paper:"6824/200"},
+          {q:"Write short notes on: (c) Oral-hypoglycaemic drugs.",marks:"3 marks — Short Note",paper:"6824/200"},
+          {q:"Write down management of: (a) Diabetic ketoacidosis.",marks:"3 marks — Brief Note",paper:"6824/2021"},
+          {q:"Write down management of: (a) Diabetic ketoacidosis.",marks:"3 marks — Brief Note",paper:"6824/100"},
+        ]},
+        {name:"Oral Hypoglycaemic MCQs",yield:"m",type:"MCQ",freq:3,qs:[
+          {q:"Which is the most appropriate initial oral agent for management of DM-II? (c) Metformin.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Insulin release due to closure of potassium channels is seen with: (a) Nateglinide.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Agent administered once yearly to treat osteoporosis: (d) Zoledronic acid.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+        {name:"Octreotide",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Write short notes on: (a) Octreotide.",marks:"2 marks — Short Note",paper:"6824/200"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 20 — Corticosteroids",
+      topics:[
+        {name:"Corticosteroids — Complete",yield:"h",type:"BOTH",freq:9,qs:[
+          {q:"Adverse drug reactions of: (a) Glucocorticoids.",marks:"3 marks — Short Note",paper:"6824/170"},
+          {q:"Therapeutic uses of: (b) Glucocorticoids.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Discuss mechanism of action and uses of: (a) Corticosteroids.",marks:"4 marks — Long Answer",paper:"6824/2021"},
+          {q:"Explain why: (a) Corticosteroids are tapered gradually.",marks:"2 marks — Reason",paper:"6834/170"},
+          {q:"Explain why: Corticosteroids are tapered gradually.",marks:"2.5 marks — Reason",paper:"6834/80/ZZZ/353"},
+          {q:"Write briefly on: (b) Contraindications of steroids.",marks:"3 marks — Brief Note",paper:"6824/70"},
+          {q:"Explain why: (a) Corticosteroids are used after organ transplantation.",marks:"2 marks — Reason",paper:"6834/80"},
+          {q:"Write briefly on: (b) Corticosteroids in bronchial asthma.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"A 56-year-old on prednisolone for autoimmune disorder abruptly stops — hypotension, anorexia. (a) Condition? (b) Reason? (c) Treatment.",marks:"1+2+3=6 marks — PBQ",paper:"6834/80/ZZZ/353"},
+          {q:"Corticosteroids cause all EXCEPT: (a) Muscular hypertrophy.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Which is appropriate for treatment of congenital adrenal hyperplasia in child? (c) Prednisone.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 21 — Androgens and Drugs for Erectile Dysfunction",
+      topics:[
+        {name:"Anabolic Steroids",yield:"l",type:"THEORY",freq:2,qs:[
+          {q:"Short notes on: (c) Anabolic steroids.",marks:"2 marks — Short Note",paper:"6824/170"},
+          {q:"Enumerate therapeutic uses of: (b) Anabolic Steroids.",marks:"2 marks — Short Note",paper:"6824/200"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 22 — Estrogens, Progestins and Contraceptives",
+      topics:[
+        {name:"Oral Contraceptive Pills",yield:"h",type:"BOTH",freq:6,qs:[
+          {q:"Enumerate different O.C. pills. Describe MOA. Adverse effects and contraindications.",marks:"2+3+2=7 marks — Long Answer",paper:"6824/200"},
+          {q:"Write briefly on: (b) Mechanism of action and adverse effects of hormonal contraceptives.",marks:"4 marks — Brief Note",paper:"6824/180"},
+          {q:"A 25-year-old newly married female — (a) Suggest contraceptive method. (b) Rationale. (c) Precautions.",marks:"1+2+2=5 marks — PBQ",paper:"6834/170/ZZZ/147"},
+          {q:"Agent most appropriate for infertility due to anovulation: (a) Clomiphene.",marks:"1 mark — MCQ",paper:"6834/170"},
+          {q:"Write short notes on: (b) SERMS.",marks:"2 marks — Short Note",paper:"6824/70"},
+          {q:"Write short notes on: (b) Selective estrogen receptor modulators.",marks:"2 marks — Short Note",paper:"6824/2021"},
+        ]},
+        {name:"Estrogens",yield:"m",type:"THEORY",freq:3,qs:[
+          {q:"Adverse drug reactions of: (b) Estrogens.",marks:"2 marks — Short Note",paper:"6824/170"},
+          {q:"Therapeutic uses of: (a) Estrogens.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Write down management of: (b) Menopausal syndrome.",marks:"3 marks — Brief Note",paper:"6824/180"},
+        ]},
+        {name:"MTP & Ritodrine",yield:"m",type:"THEORY",freq:2,qs:[
+          {q:"Write treatment of: (c) MTP up to 7 weeks.",marks:"2 marks — Short Answer",paper:"6823/50"},
+          {q:"Write short notes on: (b) Ritodrine.",marks:"2 marks — Short Note",paper:"6824/200"},
+        ]},
+        {name:"Thalidomide",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Short notes on: (a) Thalidomide.",marks:"2 marks — Short Note",paper:"6824/50"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 23 — Oxytocin and Other Drugs Acting on Uterus",
+      topics:[
+        {name:"Oxytocin & Uterine Drugs",yield:"m",type:"BOTH",freq:4,qs:[
+          {q:"Discuss mechanism of action and uses of: (b) Oxytocin.",marks:"4 marks — Long Answer",paper:"6824/2021"},
+          {q:"Therapeutic uses of: (c) Oxytocin.",marks:"2 marks — Short Note",paper:"6824/180"},
+          {q:"Oxytocin causes all EXCEPT: (a) Lactogenesis.",marks:"1 mark — MCQ",paper:"6834/80"},
+          {q:"Write briefly on: (c) Anti (Rho)-D immune globulin.",marks:"3 marks — Brief Note",paper:"6824/200"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 24 — Drugs Affecting Calcium Balance",
+      topics:[
+        {name:"Bisphosphonates & Osteoporosis",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Write briefly on: (a) Bisphosphonates.",marks:"2 marks — Brief Note",paper:"6824/50"},
+          {q:"Write down MOA and ADRs of: (b) Bisphosphonates.",marks:"4 marks — Short Answer",paper:"6824/100"},
+          {q:"Write short notes on: (b) Bisphosphonates.",marks:"3 marks — Short Note",paper:"6834/80"},
+          {q:"Explain why: Bisphosphonates are given empty stomach.",marks:"2.5 marks — Reason",paper:"6834/170/ZZZ/147"},
+          {q:"Explain why: Bisphosphonates are given empty stomach.",marks:"2.5 marks — Reason",paper:"6834/80/ZZZ/353"},
+        ]},
+        {name:"Osteoporosis & Calcium",yield:"m",type:"BOTH",freq:4,qs:[
+          {q:"Write short notes on: (b) Treatment of Osteoporosis.",marks:"2 marks — Short Note",paper:"6824/70"},
+          {q:"Write briefly management of: (b) Osteoporosis.",marks:"3 marks — Brief Note",paper:"6824/2021"},
+          {q:"Write down management of: (b) Menopausal syndrome.",marks:"3 marks — Brief Note",paper:"6824/180"},
+          {q:"Agent administered once yearly for osteoporosis: (d) Zoledronic acid.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+        {name:"Vitamins (Calcium-related)",yield:"m",type:"THEORY",freq:4,qs:[
+          {q:"Therapeutic uses of: (a) Vitamin D.",marks:"2 marks — Short Note",paper:"6824/180"},
+          {q:"Therapeutic uses of: (a) Vitamin D.",marks:"2 marks — Short Note",paper:"6834/170/ZZZ/147"},
+          {q:"Write short notes on: (b) Vitamin A.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"Write short notes on: (c) Vitamin C.",marks:"3 marks — Short Note",paper:"6834/80"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 6 — Drugs Acting on Peripheral (Somatic) Nervous System
+// ═══════════════════════════════════════════════════
+{
+  section:"📗 SECTION 6 — Drugs Acting on Peripheral (Somatic) Nervous System",
+  sectionShort:"Peripheral Nervous System",
+  sectionCls:"s-6",
+  sectionNum:6,
+  chapters:[
+    {
+      ch:"Ch. 25 — Skeletal Muscle Relaxants",
+      topics:[
+        {name:"Succinylcholine & NM Blockers",yield:"h",type:"BOTH",freq:6,qs:[
+          {q:"Adverse effects of succinylcholine.",marks:"2 marks — Short Note",paper:"6823/50"},
+          {q:"Write briefly: (c) Therapeutic uses of neuromuscular blockers.",marks:"2 marks — Brief Note",paper:"6833/170"},
+          {q:"Explain why: (c) Dantrolene sodium is used for malignant hyperthermia.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Adult woman after rocuronium in surgery — delayed recovery (>1 hour). (a) Likely cause? (b) Treatment to get muscle strength back?",marks:"5 marks — PBQ",paper:"6833/170/ZZZ/139"},
+          {q:"Which muscle relaxant is best choice in hepatic and renal insufficiency? (b) Atracurium.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+          {q:"Prolonged apnoea following succinylcholine — hereditary deficiency of: (b) Plasma cholinesterase.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+        {name:"Malignant Hyperthermia",yield:"m",type:"BOTH",freq:3,qs:[
+          {q:"Discuss briefly management of: (a) Malignant hyperthermia.",marks:"2 marks — Brief Note",paper:"6833/60/ZZZ/171"},
+          {q:"A 35-year-old lady given halothane and succinylcholine — temperature 106°F, HR 195 bpm, muscle spasm. (a) What happened and why? (b) Management.",marks:"5+5=10 marks — PBQ",paper:"6833/170/ZZZ/87"},
+          {q:"30-year-old woman with 30% burn needs intubation. Rapid acting NMB: (b) Rocuronium.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+        {name:"Centrally Acting Muscle Relaxants",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Discuss briefly: (b) Centrally acting muscle relaxants.",marks:"2 marks — Brief Note",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 26 — Local Anaesthetics",
+      topics:[
+        {name:"Lignocaine + Adrenaline Combination",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Explain why: (b) Lignocaine is combined with adrenaline for local anaesthesia.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (d) Lignocaine and adrenaline are combined for local anaesthesia.",marks:"2 marks — Reason",paper:"6823/180"},
+          {q:"Write short notes on: (a) Rationale for addition of adrenaline with local anaesthetic agents.",marks:"2 marks — Short Note",paper:"6833/80/ZZZ/352"},
+          {q:"Which parenteral local anaesthetic has highest protein binding, producing analgesia >10 hours? (b) Bupivacaine.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/139"},
+          {q:"Explain why: (b) Dipivefrine is used in glaucoma.",marks:"2 marks — Reason",paper:"6823/50"},
+        ]},
+        {name:"Spinal Anaesthesia",yield:"m",type:"THEORY",freq:1,qs:[
+          {q:"Write briefly: (c) Complications of spinal anaesthesia.",marks:"2 marks — Short Note",paper:"6823/170"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 7 — Drugs Acting on Central Nervous System
+// ═══════════════════════════════════════════════════
+{
+  section:"📘 SECTION 7 — Drugs Acting on Central Nervous System",
+  sectionShort:"Central Nervous System",
+  sectionCls:"s-7",
+  sectionNum:7,
+  chapters:[
+    {
+      ch:"Ch. 27 — General Anaesthetics",
+      topics:[
+        {name:"General Anaesthesia & Pre-anaesthetic Medication",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Discuss in brief: (c) Pre-anaesthetic medication.",marks:"2 marks — Brief Note",paper:"6823/200"},
+          {q:"Write briefly: (a) Anticholinergics in pre-anaesthetic medication.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (a) Propofol is used in induction of anaesthesia.",marks:"2 marks — Reason",paper:"6823/180"},
+          {q:"Explain why: (d) Thiopentone sodium has rapid termination of action.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (e) Atropine is used as pre-anaesthetic medication.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"As a general anaesthetic, halothane has all advantages EXCEPT: (a) Very good analgesic action.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"Explain the drugs used for: (a) Pre-anaesthetic medication.",marks:"2 marks — Brief Note",paper:"6833/170/ZZZ/139"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 28 — Ethyl and Methyl Alcohols",
+      topics:[
+        {name:"Alcohol Poisoning & Dependence",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Explain why: (c) Ethyl alcohol is used in methyl alcohol poisoning.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (d) Disulfiram is used to treat ethanol dependence.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (e) Naltrexone is used after de-addiction.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"A 32-year-old unconscious with empty methanol bottle — (a) What has happened? (b) Manage the patient.",marks:"5+5=10 marks — PBQ",paper:"6833/170/ZZZ/87"},
+          {q:"Discuss briefly management of: (b) Methyl alcohol poisoning.",marks:"2 marks — Brief Note",paper:"6833/60/ZZZ/171"},
+        ]},
+        {name:"Fomepizole",yield:"m",type:"MCQ",freq:1,qs:[
+          {q:"Fomepizole is selective antidote for: (d) Methyl alcohol.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+        {name:"Alcohol + Metronidazole",yield:"m",type:"REASON",freq:1,qs:[
+          {q:"Explain why: (c) Alcohol to be avoided in patients using metronidazole.",marks:"2 marks — Reason",paper:"6824/100"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 29 — Sedative-Hypnotics",
+      topics:[
+        {name:"Benzodiazepines",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Discuss briefly therapeutic uses and adverse effects of benzodiazepines.",marks:"4 marks — Long Answer",paper:"6823/200"},
+          {q:"Write short notes on: (c) Diazepam.",marks:"2 marks — Short Note",paper:"6823/50"},
+          {q:"Explain why: (a) Benzodiazepines are preferred over phenobarbitone as sedative-hypnotic.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Shortest acting benzodiazepine is: (b) Midazolam.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"Alkaline diuresis is done for treatment of poisoning due to: (c) Phenobarbitone.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"A 28-year-old with restlessness, severe anxiety, insomnia — (a) Treat the patient. (b) Instructions for better sleep hygiene.",marks:"5 marks — PBQ",paper:"6833/60/ZZZ/171"},
+          {q:"Drug of choice for circadian rhythm wake disorders: (a) Melatonin agonist.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 30 — Antiepileptic Drugs",
+      topics:[
+        {name:"Status Epilepticus",yield:"h",type:"BOTH",freq:6,qs:[
+          {q:"Write treatment of: (b) Status epilepticus.",marks:"2 marks — Short Answer",paper:"6823/170"},
+          {q:"Discuss in brief: (a) Treatment of status epilepticus.",marks:"2 marks — Brief Note",paper:"6823/200"},
+          {q:"A 20-year-old epilepsy patient — 40 minutes of generalised tonic clonic seizures. Treatment at this stage?",marks:"5 marks — PBQ",paper:"6833/170/ZZZ/139"},
+          {q:"A 22-year-old girl — generalised tonic clonic seizure, high fever, comatose. (a) Diagnosis? (b) Management?",marks:"5 marks — PBQ",paper:"6833/80/ZZZ/352"},
+          {q:"A 20-year-old boy — sudden unconsciousness with jerky movements. (a) Manage. (b) Instructions to relatives.",marks:"5 marks — PBQ",paper:"6833/170/ZZZ/87"},
+          {q:"Describe management of: (a) Status asthmaticus.",marks:"2 marks",paper:"6823/180"},
+        ]},
+        {name:"Antiepileptic Drug Classification & Valproate",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Enumerate antiepileptic drugs along with their mechanism of action. Write indications and adverse effects of valproate.",marks:"4+4=8 marks — Long Answer",paper:"6833/170/ZZZ/139"},
+          {q:"Explain why: (c) Antiepileptic drugs should not be withdrawn abruptly.",marks:"2 marks — Reason",paper:"6823/180"},
+          {q:"Antiepileptic drug causing folate deficiency and anaemia: (b) Phenytoin.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"A young female with myoclonic jerks — no GTCS. Suitable drug: (b) Valproic acid.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+          {q:"68-year-old on phenytoin — dentist concerned about: (c) Gingival overgrowth.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 31 — Antiparkinsonian Drugs",
+      topics:[
+        {name:"Levodopa + Carbidopa",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Enumerate antiparkinsonian drugs. Write M.O.A. of levodopa.",marks:"2+2=4 marks — Long Answer",paper:"6823/170"},
+          {q:"Write adverse effects of levodopa.",marks:"2 marks — Short Note",paper:"6823/170"},
+          {q:"Explain why: (b) Levodopa but not dopamine is used in Parkinsonism.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Discuss treatment of: (b) Iatrogenic Parkinsonism.",marks:"2 marks — Brief Note",paper:"6833/170"},
+          {q:"A 67-year-old Parkinson's patient on levodopa+carbidopa — now has stiffness, difficulty rising, abnormal facial contractions. (a) What happened? (b) Drug to add?",marks:"5 marks — PBQ",paper:"6833/80/ZZZ/352"},
+          {q:"Addition of carbidopa with levodopa is beneficial as it can help in all EXCEPT: (b) Enhance intrinsic efficacy of levodopa.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/139"},
+          {q:"All are true about tolcapone EXCEPT: (a) Causes central inhibition of COMT.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+        ]},
+        {name:"Cabergoline",yield:"l",type:"MCQ",freq:1,qs:[
+          {q:"Long acting dopamine agonist: (c) Cabergoline.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 32 — Drugs Used in Mental Illness: Antipsychotic and Antimanic Drugs",
+      topics:[
+        {name:"Antipsychotics (Haloperidol, Atypical Drugs)",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Explain the pharmacological basis of the use of atypical neuroleptic drugs.",marks:"3 marks — Short Answer",paper:"6823/200"},
+          {q:"Write short notes on: (b) Management of schizophrenia.",marks:"2 marks — Short Note",paper:"6833/80/ZZZ/352"},
+          {q:"Classify antipsychotics. Discuss therapeutic uses and adverse effects of typical antipsychotics.",marks:"3+5=8 marks — Long Answer",paper:"6833/170/ZZZ/87"},
+          {q:"A 30-year-old on haloperidol presents with opisthotonus, torticollis, trismus. (a) Cause? (b) Treatment?",marks:"5 marks — PBQ",paper:"6833/170/ZZZ/139"},
+          {q:"Which drug has highest potential to cause extra-pyramidal effects? (c) Haloperidol.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/139"},
+          {q:"21-year-old male with acute psychosis. Drug to start + alternatives.",marks:"5+5=10 marks — PBQ",paper:"6833/60/ZZZ/171"},
+          {q:"Adverse drug reactions of lithium include all EXCEPT: (d) Hypercalcemia.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 33 — Drugs Used in Mental Illness: Antidepressant and Antianxiety Drugs",
+      topics:[
+        {name:"Antidepressants & Serotonin Syndrome",yield:"h",type:"BOTH",freq:6,qs:[
+          {q:"Discuss treatment of: (a) Endogenous Depression.",marks:"2 marks — Brief Note",paper:"6833/170"},
+          {q:"A 25-year-old girl with low mood, disturbed sleep, hopelessness — (a) Diagnosis and treatment? (b) Specific instructions?",marks:"5+5=10 marks — PBQ",paper:"6833/80/ZZZ/352 & 6833/60/ZZZ/171"},
+          {q:"A 60-year-old on fluoxetine given tramadol — develops agitation, restlessness, HR 110, BP 180/100. (a) Cause? (b) Immediate treatment? (c) Prevention?",marks:"5 marks — PBQ",paper:"6833/170/ZZZ/139"},
+          {q:"Explain why: (e) Mirtazepine is used in depression.",marks:"2 marks — Reason",paper:"6823/180"},
+          {q:"Antidepressant also used for smoking cessation: (b) Bupropion.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/139"},
+          {q:"Which is not adverse effect of tricyclic antidepressants? (b) Hyperthermia.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/139"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 34 — Opioid Analgesics and Antagonists",
+      topics:[
+        {name:"Morphine / Opioid Analgesics",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Enumerate opiates. Discuss briefly therapeutic uses and adverse effects of morphine.",marks:"4 marks — Long Answer",paper:"6823/200"},
+          {q:"Discuss in brief: (b) Clinical uses and adverse effects of opioid agonists.",marks:"2 marks — Brief Note",paper:"6823/200"},
+          {q:"Discuss briefly therapeutic uses and adverse effects of opiates.",marks:"4 marks — Long Answer",paper:"6823/180"},
+          {q:"Write treatment of: (a) Acute morphine poisoning.",marks:"2 marks — Short Answer",paper:"6823/170"},
+          {q:"A 35-year-old morphine addict self-discontinues — watery eyes, dilated pupils, tachycardia, sweating. (a) What happened? (b) Treatment.",marks:"5 marks — PBQ",paper:"6833/80/ZZZ/352"},
+          {q:"An 18-year-old unconscious with needle prick marks, HR 55, RR 6, pinpoint pupils. (a) Diagnosis? (b) Manage.",marks:"5 marks — PBQ",paper:"6833/170/ZZZ/87"},
+          {q:"Explain why: (b) Morphine is not used in patients with head injury.",marks:"2 marks — Reason",paper:"6823/180"},
+        ]},
+        {name:"Selection of Analgesic Drug (Clinical Basis)",yield:"h",type:"BOTH",freq:3,qs:[
+          {q:"Giving pharmacological basis, select the most effective pain-relieving drug for: (i) Acute pain of MI (ii) Dysmenorrhoea in adolescent girl (iii) Migraine headache.",marks:"1+2+2=5 marks — PBQ",paper:"6823/200"},
+          {q:"Write treatment of: (b) Acute gout.",marks:"2 marks — Short Answer",paper:"6823/50"},
+          {q:"Dysphoria is mediated by which opioid receptor? (b) Kappa.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 35 — CNS Stimulants and Cognition Enhancers",
+      topics:[
+        {name:"Alzheimer's Disease",yield:"m",type:"BOTH",freq:2,qs:[
+          {q:"Explain the drugs used for: (b) Treatment of Alzheimer's disease.",marks:"2 marks — Brief Note",paper:"6833/170/ZZZ/139"},
+          {q:"Which can be used in treatment of Alzheimer's disease? (b) Donepezil.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/139"},
+        ]},
+        {name:"ADHD & Memantine",yield:"l",type:"MCQ",freq:2,qs:[
+          {q:"Drug of choice for hyperkinetic children: (a) Methylphenidate.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+          {q:"Memantine is: (b) NMDA receptor antagonist.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 8 — Cardiovascular Drugs
+// ═══════════════════════════════════════════════════
+{
+  section:"📙 SECTION 8 — Cardiovascular Drugs",
+  sectionShort:"Cardiovascular Drugs",
+  sectionCls:"s-8",
+  sectionNum:8,
+  chapters:[
+    {
+      ch:"Ch. 36 — Drugs Affecting Renin-Angiotensin System and Plasma Kinins",
+      topics:[
+        {name:"ACE Inhibitors / ARBs in Hypertension & Heart Failure",yield:"h",type:"BOTH",freq:9,qs:[
+          {q:"Name agents inhibiting Renin-Angiotensin system.",marks:"2 marks — Short Note",paper:"6824/70"},
+          {q:"Explain why: (d) Enalapril is used in congestive heart failure.",marks:"2 marks — Reason",paper:"6824/200"},
+          {q:"Explain why: (b) ACE inhibitors are used in heart failure.",marks:"2 marks — Reason",paper:"6824/2021"},
+          {q:"Explain why: (a) ACE inhibitors are used in congestive heart failure.",marks:"2 marks — Reason",paper:"6824/2021"},
+          {q:"Angiotensin receptor blockers are preferred in some cases for hypertension — why?",marks:"4 marks — Reason",paper:"6834/170"},
+          {q:"Short notes on: (a) Losartan.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"Explain why: ACEIs are contraindicated during pregnancy.",marks:"2 marks — Reason",paper:"6834/80"},
+          {q:"Give pharmacotherapy of: (a) Moderate hypertension.",marks:"2 marks — Short Answer",paper:"6824/170"},
+          {q:"Losartan is a: (c) Non-peptide Angiotensin II receptor antagonist.",marks:"1 mark — MCQ",paper:"6834/80"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 37 — Cardiac Glycosides and Drugs for Heart Failure",
+      topics:[
+        {name:"Cardiogenic & Haemorrhagic Shock",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Write briefly on: (b) Cardiogenic shock.",marks:"2 marks — Brief Note",paper:"6824/170"},
+          {q:"Give pharmacotherapy of: (a) Cardiogenic shock.",marks:"2 marks — Short Answer",paper:"6824/100"},
+          {q:"Write briefly on: (c) Haemorrhagic shock.",marks:"2 marks — Brief Note",paper:"6824/50"},
+          {q:"A 58-year-old obese man with chest heaviness on walking, high triglycerides — (a) Immediate relief. (b) Prevent further attacks.",marks:"5 marks — PBQ",paper:"6834/170/ZZZ/147"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 38 — Antiarrhythmic Drugs",
+      topics:[
+        {name:"Adenosine in PSVT",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Explain why: (d) Adenosine is used in PSVT.",marks:"2 marks — Reason",paper:"6824/2021"},
+          {q:"Explain why: (d) Adenosine is used in Paroxysmal supraventricular tachycardia (PSVT).",marks:"2 marks — Reason",paper:"6824/2021"},
+          {q:"Drug of choice for PSVT: (d) Adenosine.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Antiarrhythmic drug with anti-anginal and antihypertensive action: (d) Verapamil.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+        {name:"Amlodipine",yield:"m",type:"THEORY",freq:2,qs:[
+          {q:"Write short notes on: (b) Amlodipine.",marks:"2 marks — Short Note",paper:"6824/100"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 39 — Antianginal and Other Anti-ischaemic Drugs",
+      topics:[
+        {name:"Anti-Anginal Drugs (Nitrates)",yield:"h",type:"BOTH",freq:8,qs:[
+          {q:"Classify anti-anginal drugs. Give M.O.A. of glyceryl trinitrate. Adverse effects of glyceryl trinitrate.",marks:"2+2+2=6 marks — Long Answer",paper:"6824/50"},
+          {q:"Give pharmacotherapy of: (c) Angina.",marks:"3 marks — Short Answer",paper:"6824/70"},
+          {q:"Explain why: (c) Sublingual nitroglycerin is used in acute angina.",marks:"2 marks — Reason",paper:"6824/2021"},
+          {q:"Explain why: (b) Glyceryl trinitrate is used in acute attack of angina pectoris.",marks:"2 marks — Reason",paper:"6824/200"},
+          {q:"Nitrates are given sublingual for acute attack and high dose orally for prophylaxis of angina.",marks:"4 marks — Reason",paper:"6834/170"},
+          {q:"Give pharmacotherapy of: (b) Acute attack of angina pectoris.",marks:"2 marks — Short Answer",paper:"6824/180"},
+          {q:"A 56-year-old male with retrosternal chest pain on exertion — (a) Diagnosis? (b) Drug classes? (c) MOA of nitrates? (d) Nitrate tolerance?",marks:"5 marks — PBQ",paper:"6834/80/ZZZ/353"},
+          {q:"Chose vasodilator which releases NO: (d) Sodium nitroprusside.",marks:"1 mark — MCQ",paper:"6834/80"},
+        ]},
+        {name:"Hypolipidaemic Drugs / Statins",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Explain why: (c) Statins are used in hyperlipidaemias.",marks:"2 marks — Reason",paper:"6824/180"},
+          {q:"Give pharmacotherapy of: (b) Hyperlipidaemias.",marks:"2 marks — Short Answer",paper:"6824/50"},
+          {q:"Short notes on: (c) Atorvastatin.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"Drug decreases de novo cholesterol synthesis by inhibiting HMG-CoA reductase: (d) Atorvastatin.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+          {q:"Not a hypolipidaemic agent: (d) Tirofiban.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 40 — Antihypertensive Drugs",
+      topics:[
+        {name:"Antihypertensive Management",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Give pharmacotherapy of: (a) Moderate hypertension.",marks:"2 marks — Short Answer",paper:"6824/170"},
+          {q:"Explain why: (a) Sodium nitroprusside used in hypertensive emergencies.",marks:"2 marks — Reason",paper:"6824/180"},
+          {q:"Explain why: (b) IV Diazoxide used in hypertensive crisis.",marks:"2 marks — Reason",paper:"6824/2021"},
+          {q:"Explain why: Non selective beta blockers to be avoided in hypertension + bronchial asthma.",marks:"2 marks — Reason",paper:"6824/100"},
+          {q:"A 60-year-old hypertensive on ACEI develops dry cough. Alternate drug?",marks:"5 marks — PBQ",paper:"6834/80/ZZZ/353"},
+        ]},
+        {name:"Antihypertensives in Special Situations",yield:"m",type:"BOTH",freq:2,qs:[
+          {q:"70-year-old with hx of stroke, BP 152-160/82-86, LVH. Antihypertensive selection?",marks:"5 marks — PBQ",paper:"6834/60/ZZZ/172"},
+          {q:"Short answer: (e) Antihypertensive drugs used in pregnancy.",marks:"4 marks — Short Answer",paper:"6834/60/ZZZ/172"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 9 — Drugs Acting on Kidney
+// ═══════════════════════════════════════════════════
+{
+  section:"📒 SECTION 9 — Drugs Acting on Kidney",
+  sectionShort:"Drugs Acting on Kidney",
+  sectionCls:"s-9",
+  sectionNum:9,
+  chapters:[
+    {
+      ch:"Ch. 41 — Diuretics",
+      topics:[
+        {name:"Diuretics — Full",yield:"h",type:"BOTH",freq:8,qs:[
+          {q:"Classify Diuretics. MOA of Furosemide. ADRs of Furosemide.",marks:"2+2+2=6 marks — Long Answer",paper:"6824/70"},
+          {q:"Write short notes on: (c) Furosemide.",marks:"2 marks — Short Note",paper:"6824/2021"},
+          {q:"Adverse drug reactions of: (c) Thiazide diuretics.",marks:"2 marks — Short Note",paper:"6824/170"},
+          {q:"Write down MOA and ADRs of: (a) Thiazides.",marks:"4 marks — Short Answer",paper:"6824/100"},
+          {q:"Write short notes on: (a) Thiazide.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"Describe ADRs and uses of potassium sparing diuretics.",marks:"4 marks — Short Answer",paper:"6824/180"},
+          {q:"Write briefly on: (b) Potassium sparing diuretics.",marks:"2 marks — Brief Note",paper:"6824/200"},
+          {q:"Write short notes on: (c) Spironolactone.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Not a loop diuretic: (d) Amiloride.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"52-year-old cirrhotic on furosemide 80mg BD — confused, K+ 2.8. (a) Cause? (b) Management.",marks:"5 marks — PBQ",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 10 — Drugs Affecting Blood and Blood Formation
+// ═══════════════════════════════════════════════════
+{
+  section:"📗 SECTION 10 — Drugs Affecting Blood and Blood Formation",
+  sectionShort:"Blood and Blood Formation",
+  sectionCls:"s-10",
+  sectionNum:10,
+  chapters:[
+    {
+      ch:"Ch. 43 — Haematinics and Erythropoietin",
+      topics:[
+        {name:"Iron Deficiency Anaemia",yield:"h",type:"BOTH",freq:3,qs:[
+          {q:"40-year-old female with IDA on PPIs — failure of oral iron. (a) Why? (b) Oral vs parenteral iron?",marks:"5 marks — PBQ",paper:"6834/80/ZZZ/353"},
+          {q:"Side effect limiting acceptability of oral iron therapy: (a) Epigastric pain and bowel upset.",marks:"1 mark — MCQ",paper:"6834/60/ZZZ/172"},
+          {q:"Explain why: For oral therapy ferrous salts preferred to ferric salts.",marks:"2 marks — Reason",paper:"6834/80/ZZZ/353"},
+        ]},
+        {name:"Folic Acid",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Write short notes on: (c) Folic acid.",marks:"2 marks — Short Note",paper:"6824/50"},
+        ]},
+        {name:"Vitamins (Blood-related)",yield:"m",type:"THEORY",freq:3,qs:[
+          {q:"Short notes on: (a) Vitamin K.",marks:"2 marks — Short Note",paper:"6824/170"},
+          {q:"Write short notes on: (c) Vitamin K.",marks:"2 marks — Short Note",paper:"6824/180"},
+          {q:"Write short notes on: (a) Vitamin K.",marks:"2 marks — Short Note",paper:"6824/2021"},
+          {q:"Vitamin K.",marks:"3 marks — Short Note",paper:"6824/180"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 44 — Drugs Affecting Coagulation, Bleeding and Thrombosis",
+      topics:[
+        {name:"Heparin & Anticoagulants",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Write short notes on: (a) Low molecular weight heparins.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Low molecular weight heparin is preferred over conventional heparin — why?",marks:"4 marks — Reason",paper:"6834/170"},
+          {q:"LMWH advantages over unfractionated EXCEPT: (d) Requires no lab monitoring.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Young female — DVT + pulmonary thrombosis. (a) Immediate therapy? (b) Follow-up? (c) Duration? (d) OCP?",marks:"4 marks — PBQ",paper:"6834/170/ZZZ/147"},
+          {q:"Discuss briefly MOA and ADRs of warfarin.",marks:"4 marks — Long Answer",paper:"6824/180"},
+          {q:"Write short notes on: (b) Warfarin sodium.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Write short notes on: (a) Warfarin sodium.",marks:"2 marks — Short Note",paper:"6824/100"},
+          {q:"Explain why: (a) Warfarin sodium should be avoided with aspirin.",marks:"2 marks — Reason",paper:"6824/200"},
+        ]},
+        {name:"Antiplatelet Drugs",yield:"h",type:"THEORY",freq:4,qs:[
+          {q:"Short notes on: (a) Anti-platelet aggregating drugs.",marks:"2 marks — Short Note",paper:"6824/170"},
+          {q:"Short notes on: (a) Anti-platelet drugs.",marks:"2 marks — Short Note",paper:"6824/2021"},
+          {q:"Short notes on: (b) Anti-platelet drugs.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"Write short notes on: (b) Clopidogrel.",marks:"2 marks — Short Note",paper:"6824/70"},
+          {q:"Not an antiplatelet drug: (d) Simvastatin.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+        {name:"Streptokinase & Fibrinolytics",yield:"m",type:"BOTH",freq:2,qs:[
+          {q:"Write briefly: (a) Uses and ADRs of streptokinase.",marks:"3 marks — Brief Note",paper:"6824/70"},
+          {q:"Which drug is fibrinolytic? (b) Streptokinase.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 45 — Hypolipidaemic Drugs and Plasma Expanders",
+      topics:[
+        {name:"Hypolipidaemic Drugs",yield:"h",type:"THEORY",freq:3,qs:[
+          {q:"Short answer: (b) Hypolipidaemic drugs.",marks:"4 marks — Short Answer",paper:"6834/60/ZZZ/172"},
+          {q:"Statins ADRs.",marks:"2 marks — Short Answer",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 11 — Gastrointestinal Drugs
+// ═══════════════════════════════════════════════════
+{
+  section:"📘 SECTION 11 — Gastrointestinal Drugs",
+  sectionShort:"Gastrointestinal Drugs",
+  sectionCls:"s-11",
+  sectionNum:11,
+  chapters:[
+    {
+      ch:"Ch. 46 — Drugs for Peptic Ulcer and Gastroesophageal Reflux Disease",
+      topics:[
+        {name:"Proton Pump Inhibitors",yield:"h",type:"BOTH",freq:6,qs:[
+          {q:"Explain why: (c) Proton pump inhibitors are given empty stomach.",marks:"2 marks — Reason",paper:"6823/170"},
+          {q:"Write short notes on: (a) Proton pump inhibitors.",marks:"3 marks — Short Note",paper:"6823/200"},
+          {q:"Give diagrammatic representation of gastric acid secretion. Discuss briefly therapeutic uses of PPIs.",marks:"4 marks — Long Answer",paper:"6823/200"},
+          {q:"A 45-year-old with GERD — (a) Drug of choice. (b) MOA of Omeprazole. (c) Why prescribed once daily despite short half-life.",marks:"1+2+2=5 marks — PBQ",paper:"6833/170/ZZZ/87"},
+          {q:"Explain why: (b) Antacid combinations are preferred.",marks:"2 marks — Reason",paper:"6823/50"},
+          {q:"The most specific drug for prevention of NSAID-induced peptic ulcer: (d) Misoprostol.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+        {name:"H. Pylori & Peptic Ulcer",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Write pharmacotherapy of: (a) H. pylori infection.",marks:"5 marks — Long Answer",paper:"6833/170/ZZZ/139"},
+          {q:"A 39-year-old with peptic ulcer — (a) Pathophysiology diagram with drug sites. (b) Management if H. pylori positive.",marks:"3+2=5 marks — PBQ",paper:"6833/80/ZZZ/352"},
+          {q:"Which H2 blocker has an anti-androgenic effect? (c) Cimetidine.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"Write short notes on: (b) Irritable Bowel Syndrome.",marks:"5 marks — Long Answer",paper:"6833/170/ZZZ/139"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 47 — Antiemetic, Prokinetic and Digestant Drugs",
+      topics:[
+        {name:"Antiemetics & Prokinetics",yield:"m",type:"BOTH",freq:4,qs:[
+          {q:"Write short notes on: (a) Ondansetron.",marks:"3 marks — Short Note",paper:"6823/170"},
+          {q:"Write short notes on: (b) Prokinetic drugs.",marks:"2 marks — Short Note",paper:"6823/50"},
+          {q:"Write short notes on: (c) Prokinetic drugs.",marks:"2 marks — Short Note",paper:"6823/200"},
+          {q:"Metoclopramide has following actions EXCEPT: (b) Increases tone of pyloric sphincter.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+          {q:"Activation of receptors by metoclopramide responsible for enhanced ACh release: (c) 5-HT4.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 48 — Drugs for Constipation and Diarrhoea",
+      topics:[
+        {name:"Constipation & Diarrhoea",yield:"m",type:"BOTH",freq:4,qs:[
+          {q:"Write short notes on: (b) Docusates.",marks:"2 marks — Short Note",paper:"6823/170"},
+          {q:"Write down Pharmacotherapy of: (d) Infectious Diarrhoea.",marks:"5 marks — Long Answer",paper:"6833/60/ZZZ/171"},
+          {q:"Constipation in pregnant female: (d) Docusates.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+          {q:"Purgative causing atonic colon + bluish pigmentation on colonoscopy: (c) Senna.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 12 — Antimicrobial Drugs
+// ═══════════════════════════════════════════════════
+{
+  section:"📙 SECTION 12 — Antimicrobial Drugs",
+  sectionShort:"Antimicrobial Drugs",
+  sectionCls:"s-12",
+  sectionNum:12,
+  chapters:[
+    {
+      ch:"Ch. 49 — Antimicrobial Drugs: General Considerations",
+      topics:[
+        {name:"General Antimicrobial Principles",yield:"m",type:"BOTH",freq:2,qs:[
+          {q:"Not a bactericidal drug: (c) Erythromycin.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Drug acting by inhibiting cell wall synthesis: (d) Penicillin.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Give pharmacotherapy of: (b) Gram negative microbial infections.",marks:"2 marks — Short Answer",paper:"6824/100"},
+          {q:"Select antibiotic with high therapeutic index: (c) Cephalexin.",marks:"1 mark — MCQ",paper:"6834/60/ZZZ/172"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 50 — Sulfonamides, Cotrimoxazole and Quinolones",
+      topics:[
+        {name:"Fluoroquinolones",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Write short notes on: (c) Fluoroquinolones.",marks:"3 marks — Short Note",paper:"6824/70"},
+          {q:"Explain why: (d) Ciprofloxacin is used for typhoid fever.",marks:"2 marks — Reason",paper:"6824/180"},
+          {q:"Give pharmacotherapy of: (b) Enteric fever.",marks:"2 marks — Short Answer",paper:"6824/170"},
+          {q:"Short answer: (c) Drugs used in typhoid fever.",marks:"4 marks — Short Answer",paper:"6834/60/ZZZ/172"},
+          {q:"Sulphamethoxazole combined with trimethoprim — why?",marks:"4 marks — Reason",paper:"6834/170"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 51 — Beta-Lactam Antibiotics",
+      topics:[
+        {name:"Amoxicillin + Clavulanic Acid",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Explain why: (b) Clavulanic acid combined with amoxicillin.",marks:"2 marks — Reason",paper:"6824/200"},
+          {q:"Explain why: (e) Amoxycillin combined with clavulanic acid.",marks:"2 marks — Reason",paper:"6824/2021"},
+          {q:"Explain why: (c) Ampicillin combined with sulbactam.",marks:"2 marks — Reason",paper:"6824/180"},
+          {q:"Amoxicillin combined with clavulanic acid — why?",marks:"4 marks — Reason",paper:"6834/170"},
+          {q:"Give pharmacotherapy of: (c) Penicillin induced anaphylactic shock.",marks:"2 marks — Short Answer",paper:"6824/100"},
+          {q:"Penicillin G with longest duration of action: (a) Benzathine penicillin.",marks:"1 mark — MCQ",paper:"6834/60/ZZZ/172"},
+          {q:"MRSA treatment: (d) Vancomycin.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+        {name:"Cephalosporins",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Write short notes on: (b) Cephalosporins.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Explain why: Third generation cephalosporins used for UTI.",marks:"2 marks — Reason",paper:"6824/180"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 52 — Tetracyclines and Chloramphenicol (Broad-Spectrum Antibiotics)",
+      topics:[
+        {name:"Tetracyclines",yield:"h",type:"BOTH",freq:3,qs:[
+          {q:"Explain why: (b) Tetracyclines avoided in children below 8 years.",marks:"2 marks — Reason",paper:"6823/200"},
+          {q:"Explain why: (d) Tetracyclines to be avoided in young children.",marks:"2 marks — Reason",paper:"6824/100"},
+          {q:"Give two ADRs of: (d) Tetracyclines.",marks:"2 marks — Short Answer",paper:"6834/80/ZZZ/353"},
+          {q:"Tick drug belonging to tetracyclines: (a) Doxycycline.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 53 — Aminoglycoside Antibiotics",
+      topics:[
+        {name:"Aminoglycosides",yield:"h",type:"BOTH",freq:5,qs:[
+          {q:"Explain why: (e) Aminoglycoside antibiotic should be avoided in kidney disease.",marks:"2 marks — Reason",paper:"6824/200"},
+          {q:"Explain why: Aminoglycoside antibiotic should be avoided in kidney disease.",marks:"2 marks — Reason",paper:"6824/2021"},
+          {q:"Explain why: Aminoglycosides used with caution in geriatric patients.",marks:"2 marks — Reason",paper:"6834/80/ZZZ/353"},
+          {q:"Nephrotoxic drug among the following: (d) Tacrolimus.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 54 — Macrolide, Lincosamide, Glycopeptide and Other Antibacterial Antibiotics; Urinary Antiseptics",
+      topics:[
+        {name:"UTI Pharmacotherapy",yield:"h",type:"BOTH",freq:3,qs:[
+          {q:"Give pharmacotherapy of: (b) Urinary tract infection.",marks:"2 marks — Short Answer",paper:"6824/70"},
+          {q:"Management of: (b) Urinary tract infection.",marks:"2 marks — Short Answer",paper:"6824/2021"},
+          {q:"Give two examples of: (b) Urinary antiseptics.",marks:"2 marks — Enumerate",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 55 — Antitubercular Drugs",
+      topics:[
+        {name:"Anti-TB Drugs — All Scenarios",yield:"h",type:"BOTH",freq:8,qs:[
+          {q:"Write short notes on: (a) Rifampicin.",marks:"2 marks — Short Note",paper:"6824/180"},
+          {q:"Write short notes on: (c) Isoniazid.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Explain why: (e) Combinations of antitubercular drugs used for treating TB.",marks:"2 marks — Reason",paper:"6824/100"},
+          {q:"30-year-old female with PTB + positive pregnancy. Drugs, dose, duration, precautions?",marks:"4 marks — PBQ",paper:"6834/170/ZZZ/147"},
+          {q:"Management of: (a) Previously treated case of tuberculosis.",marks:"2 marks — Short Answer",paper:"6824/2021"},
+          {q:"Pharmacotherapy of: (a) Multidrug resistant tuberculosis.",marks:"2 marks — Short Answer",paper:"6824/200"},
+          {q:"Short answer: (a) Multidrug-resistant tuberculosis.",marks:"4 marks — Short Answer",paper:"6834/60/ZZZ/172"},
+          {q:"Explain why: Multi drug therapy preferred in Tuberculosis.",marks:"2 marks — Reason",paper:"6834/80/ZZZ/353"},
+          {q:"40-year-old on rifampicin + OCP — develops pregnancy. Why? Alternative?",marks:"5 marks — PBQ",paper:"6834/80/ZZZ/353"},
+          {q:"Anti-TB drug not hepatotoxic: (d) Ethambutol.",marks:"1 mark — MCQ",paper:"6834/60/ZZZ/172"},
+          {q:"Patient on tacrolimus — antibiotic NOT to give: (c) Rifampicin.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 56 — Antileprosy Drugs",
+      topics:[
+        {name:"Clofazimine & Dapsone",yield:"h",type:"BOTH",freq:4,qs:[
+          {q:"Write short notes on: (c) Clofazamine.",marks:"2 marks — Short Note",paper:"6824/2021"},
+          {q:"Write briefly: (c) Clofazimine.",marks:"2 marks — Brief Note",paper:"6824/70"},
+          {q:"Therapeutic uses of dapsone exclude: (c) Chloroquine resistant malaria.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Give two examples of: (d) Anti-leprosy drugs.",marks:"2 marks — Enumerate",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 57 — Antifungal Drugs",
+      topics:[
+        {name:"Fungal Infections",yield:"m",type:"BOTH",freq:3,qs:[
+          {q:"50-year-old diabetic with esophageal candidiasis. Drug? Duration? Aspects of poorly controlled DM?",marks:"5 marks — PBQ",paper:"6834/60/ZZZ/172"},
+          {q:"Treatment of nodulocystic acne: (c) Isotretinoin.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 58 — Antiviral Drugs",
+      topics:[
+        {name:"HIV & Antiviral Drugs",yield:"h",type:"BOTH",freq:3,qs:[
+          {q:"Lady doctor — needle stick injury, patient HIV positive. PEP drugs, dose, duration?",marks:"4 marks — PBQ",paper:"6834/170/ZZZ/147"},
+          {q:"Give pharmacotherapy of: (c) Acute immunodeficiency syndrome (AIDS).",marks:"2 marks — Short Answer",paper:"6824/170"},
+          {q:"Write short notes on: (c) Interferons.",marks:"3 marks — Short Note",paper:"6824/200"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 59 — Antimalarial Drugs",
+      topics:[
+        {name:"Malaria — All Scenarios",yield:"h",type:"BOTH",freq:8,qs:[
+          {q:"Write short notes on: (c) Artemisinin.",marks:"3 marks — Short Note",paper:"6824/170"},
+          {q:"Give pharmacotherapy of: (c) Cerebral malaria.",marks:"2 marks — Short Answer",paper:"6824/50"},
+          {q:"Give pharmacotherapy of: (a) Chloroquine resistant malaria.",marks:"2 marks — Short Answer",paper:"6824/180"},
+          {q:"26-year-old pregnant female with P. vivax malaria. Should she be treated? If yes what drugs?",marks:"4 marks — PBQ",paper:"6834/170/ZZZ/147"},
+          {q:"21-year-old with P. vivax recurrence on primaquine. (a) Cause? (b) Treatment? (c) Continue primaquine? (d) Radical cure?",marks:"4 marks — PBQ",paper:"6834/80/ZZZ/353"},
+          {q:"Same P. vivax recurrence scenario.",marks:"5 marks — PBQ",paper:"6834/60/ZZZ/172"},
+          {q:"Explain why: Chloroquine used in rheumatoid arthritis.",marks:"2 marks — Reason",paper:"6824/200"},
+          {q:"Drug of choice for severe malaria: (c) Artesunate IV.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 60 — Antiamoebic and Other Antiprotozoal Drugs",
+      topics:[
+        {name:"Anti-Amoebic Drugs — All",yield:"h",type:"BOTH",freq:7,qs:[
+          {q:"Classify anti-amoebic drugs. MOA of metronidazole. ADRs of metronidazole.",marks:"3+2+2=7 marks — Long Answer",paper:"6824/170"},
+          {q:"Explain why: (c) Alcohol to be avoided with metronidazole.",marks:"2 marks — Reason",paper:"6824/100"},
+          {q:"Give pharmacotherapy of: (a) Intestinal amoebiasis.",marks:"2 marks — Short Answer",paper:"6824/50"},
+          {q:"Pharmacotherapy of: (b) Hepatic amoebiasis.",marks:"2 marks — Short Answer",paper:"6824/200"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 61 — Anthelmintic Drugs",
+      topics:[
+        {name:"Albendazole",yield:"m",type:"THEORY",freq:2,qs:[
+          {q:"Write short notes on: (b) Albendazole.",marks:"2 marks — Short Note",paper:"6824/180"},
+          {q:"Management of: (c) Pseudomonas infection.",marks:"2 marks — Short Answer",paper:"6824/2021"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 13 — Chemotherapy of Neoplastic Diseases
+// ═══════════════════════════════════════════════════
+{
+  section:"📗 SECTION 13 — Chemotherapy of Neoplastic Diseases",
+  sectionShort:"Neoplastic Diseases",
+  sectionCls:"s-13",
+  sectionNum:13,
+  chapters:[
+    {
+      ch:"Ch. 62 — Anticancer Drugs",
+      topics:[
+        {name:"Methotrexate",yield:"m",type:"THEORY",freq:3,qs:[
+          {q:"Write short notes on: (b) Methotrexate.",marks:"2 marks — Short Note",paper:"6824/70"},
+          {q:"Write briefly on: (a) Methotrexate.",marks:"2 marks — Brief Note",paper:"6824/200"},
+          {q:"ADRs of methotrexate in RA patient.",marks:"2 marks — Short Answer",paper:"6833/60/ZZZ/171"},
+        ]},
+        {name:"Monoclonal Antibodies",yield:"m",type:"THEORY",freq:3,qs:[
+          {q:"Therapeutic uses of: (c) Monoclonal antibodies.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Enumerate therapeutic uses of: (c) Monoclonal Antibodies.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"Write short notes on: (a) Monoclonal Antibodies.",marks:"3 marks — Short Note",paper:"6834/170/ZZZ/147"},
+        ]},
+        {name:"Miscellaneous Anticancer",yield:"l",type:"MCQ",freq:2,qs:[
+          {q:"Bevacizumab used in: (a) Diabetic Retinopathy.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+          {q:"Neoplastic disease almost curable by chemotherapy: (b) Choriocarcinoma.",marks:"1 mark — MCQ",paper:"6834/60/ZZZ/172"},
+        ]},
+      ]
+    },
+  ]
+},
+// ═══════════════════════════════════════════════════
+// SECTION 14 — Miscellaneous Drugs
+// ═══════════════════════════════════════════════════
+{
+  section:"📘 SECTION 14 — Miscellaneous Drugs",
+  sectionShort:"Miscellaneous Drugs",
+  sectionCls:"s-14",
+  sectionNum:14,
+  chapters:[
+    {
+      ch:"Ch. 63 — Immunosuppressant Drugs",
+      topics:[
+        {name:"Immunosuppressants",yield:"m",type:"BOTH",freq:4,qs:[
+          {q:"Write briefly on: (a) Immunosuppressants.",marks:"3 marks — Brief Note",paper:"6824/170"},
+          {q:"Therapeutic uses of: (b) Immunosuppressants.",marks:"2 marks — Short Note",paper:"6824/180"},
+          {q:"Explain why: Corticosteroids used after organ transplantation.",marks:"2 marks — Reason",paper:"6834/80"},
+          {q:"Patient on tacrolimus — antibiotic NOT to give: (c) Rifampicin.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Nephrotoxic drug: (d) Tacrolimus.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 64 — Drugs Acting on Skin and Mucous Membranes",
+      topics:[
+        {name:"Acne & Skin Drugs",yield:"l",type:"MCQ",freq:3,qs:[
+          {q:"16-year-old female with mild acne — least appropriate: (c) Oral doxycycline.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+          {q:"Treatment of nodulocystic acne: (c) Isotretinoin.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+          {q:"Psoralen A used in: (b) Vitiligo.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 65 — Antiseptics, Disinfectants and Ectoparasiticides",
+      topics:[
+        {name:"Antiseptics",yield:"l",type:"MCQ",freq:1,qs:[
+          {q:"Antiseptic is an agent that is: (a) Applied to living tissue to prevent infection.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 66 — Chelating Agents",
+      topics:[
+        {name:"BAL, Desferrioxamine, D-Penicillamine",yield:"m",type:"BOTH",freq:4,qs:[
+          {q:"Write short notes on: (a) BAL.",marks:"2 marks — Short Note",paper:"6824/70"},
+          {q:"Write short notes on: (b) Deferasirox.",marks:"2 marks — Short Note",paper:"6824/50"},
+          {q:"Write short notes on: (c) Desferrioxamine.",marks:"2 marks — Short Note",paper:"6823/170"},
+          {q:"Treatment of: (b) Acute iron intoxication.",marks:"3 marks — Brief Note",paper:"6823/200"},
+          {q:"Penicillamine: Is effective orally.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+          {q:"Iron poisoning in 4-year child treated by: (b) Desferrioxamine IV 100 mg.",marks:"1 mark — MCQ",paper:"6834/80/ZZZ/353"},
+          {q:"Deferiprone chelating agent for: (c) Iron.",marks:"1 mark — MCQ",paper:"6833/80/ZZZ/352"},
+        ]},
+        {name:"Arsenic Poisoning",yield:"m",type:"THEORY",freq:2,qs:[
+          {q:"Treatment of Arsenic poisoning.",marks:"4 marks — Long Answer",paper:"6823/200"},
+          {q:"Succimer: (b) Produces less toxicity than Dimercaprol.",marks:"1 mark — MCQ",paper:"6833/170/ZZZ/87"},
+        ]},
+        {name:"Hemosiderosis",yield:"m",type:"PBQ",freq:1,qs:[
+          {q:"10-year-old thalassemia major — hemosiderosis. (a) Cause? (b) Treatment? (c) Long-term ADRs?",marks:"2+1+2=5 marks — PBQ",paper:"6833/170/ZZZ/139"},
+        ]},
+        {name:"Cyanide Poisoning",yield:"m",type:"REASON",freq:1,qs:[
+          {q:"Explain why: (a) Nitrites are useful in cyanide poisoning.",marks:"2 marks — Reason",paper:"6824/100"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 67 — Vitamins",
+      topics:[
+        {name:"All Vitamins",yield:"m",type:"THEORY",freq:5,qs:[
+          {q:"Short notes on: (a) Vitamin K.",marks:"2 marks — Short Note",paper:"6824/170"},
+          {q:"Write short notes on: (c) Vitamin K.",marks:"2 marks — Short Note",paper:"6824/180"},
+          {q:"Write short notes on: (a) Vitamin K.",marks:"2 marks — Short Note",paper:"6824/2021"},
+          {q:"Therapeutic uses of: (a) Vitamin D.",marks:"2 marks — Short Note",paper:"6824/180"},
+          {q:"Therapeutic uses of: (a) Vitamin D.",marks:"2 marks — Short Note",paper:"6834/170/ZZZ/147"},
+          {q:"Write short notes on: (b) Vitamin A.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"Enumerate therapeutic uses of: (a) Vitamin A.",marks:"2 marks — Short Note",paper:"6824/200"},
+          {q:"Write short notes on: (c) Vitamin C.",marks:"3 marks — Short Note",paper:"6834/80"},
+          {q:"56-year-old male with megaloblastic anaemia + alcoholism. Best treatment: (c) Oral folic acid.",marks:"1 mark — MCQ",paper:"6834/170/ZZZ/147"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 68 — Vaccines and Sera",
+      topics:[
+        {name:"Vaccines & Sera",yield:"l",type:"THEORY",freq:0,qs:[
+          {q:"No direct pharmacology PYQ questions tagged to this chapter from the provided papers.",marks:"N/A",paper:"N/A"},
+        ]},
+      ]
+    },
+    {
+      ch:"Ch. 69 — Drug Interactions",
+      topics:[
+        {name:"Drug Interactions",yield:"m",type:"BOTH",freq:2,qs:[
+          {q:"Discuss how the following affect drug effects or responses: (b) Drug interaction.",marks:"2 marks — Long Answer",paper:"6823/200"},
+          {q:"Beneficial drug interaction EXCEPT: (d) NSAIDs + ACE inhibitors.",marks:"1 mark — MCQ",paper:"6833/60/ZZZ/171"},
+        ]},
+        {name:"Medical Ethics",yield:"l",type:"THEORY",freq:1,qs:[
+          {q:"Write short notes on: (d) Medical ethics.",marks:"3 marks — Short Note",paper:"6834/80/ZZZ/353"},
+        ]},
+      ]
+    },
+  ]
+},
+];
+
+// ═══════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════
+let activeY="ALL", activeT="ALL";
+const topicNodes=[];
+
+// chapterMeta stores direct DOM refs so we never rely on getElementById with
+// potentially colliding IDs. Keyed by a globally-unique chapter index.
+const chapterMeta={}; // { globalIdx: { wrap, labelEl, cntEl, sectionShort } }
+// sectionMeta stores the section banner DOM ref keyed by sectionShort
+const sectionMeta={}; // { sectionShort: bannerEl }
+
+function yMap(y){
+  if(y==="h") return "b-high HIGH";
+  if(y==="m") return "b-med MED";
+  return "b-low LOW";
+}
+
+function renderBadge(type){
+  const map={THEORY:"b-theory THEORY",MCQ:"b-mcq MCQ",BOTH:"b-both BOTH",PBQ:"b-pbq PBQ",REASON:"b-reason REASON"};
+  const cls=map[type]||"b-both BOTH";
+  const [c,l]=cls.split(" ");
+  return `<span class="badge ${c}">${l}</span>`;
+}
+
+function freqBar(freq,yld){
+  const max=10;
+  const dots=Array.from({length:Math.min(max,Math.max(freq,1))},(_,i)=>{
+    const on=yld==="h"?"on-h":"on";
+    return `<div class="fd ${on}"></div>`;
+  }).join('');
+  return `<div class="freq-dots">${dots}</div>`;
+}
+
+function build(){
+  const atlas=document.getElementById("atlas");
+  let globalChIdx=0; // globally unique chapter counter — never resets
+
+  DATA.forEach((sec,si)=>{
+    // Section banner
+    const sb=document.createElement("div");
+    sb.className=`section-banner ${sec.sectionCls}`;
+    sb.innerHTML=`<span class="sbadge">SECTION ${sec.sectionNum}</span><span>${sec.section}</span><span class="sdesc">${sec.chapters.length} ch.</span>`;
+    atlas.appendChild(sb);
+    sectionMeta[sec.sectionShort]=sb; // store direct ref
+
+    sec.chapters.forEach((ch,ci)=>{
+      const myIdx=globalChIdx++; // unique per chapter across all sections
+
+      // Chapter label
+      const cl=document.createElement("div");
+      cl.className="chapter-label";
+      cl.textContent=ch.ch;
+      atlas.appendChild(cl);
+
+      const wrap=document.createElement("div");
+      wrap.className="chapter-wrap closed";
+      // Use globally-unique ID so getElementById always finds the right element
+      wrap.id=`ch-g${myIdx}`;
+      wrap.style.animationDelay=(ci*0.04)+"s";
+      wrap.dataset.section=sec.sectionShort;
+
+      const topicCount=ch.topics.length;
+      const head=document.createElement("div");
+      head.className="chapter-head";
+      const cntEl=document.createElement("span");
+      cntEl.className="ch-count";
+      cntEl.textContent=topicCount+" topics";
+      head.innerHTML=`<span class="ch-badge">CHAPTER</span><span class="ch-title">${ch.ch}</span>`;
+      head.appendChild(cntEl);
+      head.innerHTML+=`<span class="chevron">▾</span>`;
+      // Re-grab cntEl after innerHTML reassignment
+      const cntElFinal=head.querySelector(".ch-count");
+      head.onclick=()=>wrap.classList.toggle("closed");
+
+      const list=document.createElement("div");
+      list.className="topics-list";
+
+      // Store direct DOM references — no getElementById needed later
+      chapterMeta[myIdx]={wrap, labelEl:cl, cntEl:cntElFinal, sectionShort:sec.sectionShort};
+
+      ch.topics.forEach((t,ti)=>{
+        const card=document.createElement("div");
+        card.className=`topic-card ${t.yield}`;
+        card.dataset.yield=t.yield;
+        card.dataset.type=t.type;
+        card.dataset.search=(t.name+" "+t.qs.map(q=>q.q).join(" ")).toLowerCase();
+        card.dataset.section=sec.sectionShort;
+
+        const [yc,yl]=yMap(t.yield).split(" ");
+        card.innerHTML=`
+          <div class="topic-head" onclick="toggleBody(this)">
+            <div class="topic-name">${t.name}</div>
+            <div class="topic-right">
+              <span class="yield-b ${yc}">${yl} · ${t.freq}×</span>
+              <div class="freq-row">${freqBar(t.freq,t.yield)}<span>${t.freq}×</span></div>
+            </div>
+          </div>
+          <div class="topic-meta">
+            <span class="badge ${yc}">${yl}</span>
+            ${renderBadge(t.type)}
+            <span class="q-marks">${t.qs.length} question${t.qs.length>1?'s':''}</span>
+          </div>
+          <div class="topic-body">
+            <div class="q-list">
+              ${t.qs.map(q=>`<div class="q-item"><span class="qtext">"${q.q}"</span><div class="q-tags">${renderBadge(t.type)}<span class="q-marks">${q.marks}</span><span class="q-paper">Paper: ${q.paper}</span></div></div>`).join('')}
+            </div>
+          </div>
+          <button class="topic-toggle" onclick="toggleBody(this.previousElementSibling.previousElementSibling.previousElementSibling)">▸ Show ${t.qs.length} exact question${t.qs.length>1?'s':''}</button>
+        `;
+        list.appendChild(card);
+        topicNodes.push({card, chIdx:myIdx});
+      });
+
+      wrap.appendChild(head);
+      wrap.appendChild(list);
+      atlas.appendChild(wrap);
+    });
+  });
+}
+
+function toggleBody(headEl){
+  const card=headEl.closest(".topic-card");
+  const body=card.querySelector(".topic-body");
+  const btn=card.querySelector(".topic-toggle");
+  const open=body.classList.toggle("open");
+  const count=card.querySelectorAll(".q-item").length;
+  btn.textContent=open?`▾ Hide questions`:`▸ Show ${count} exact question${count>1?'s':''}`;
+}
+
+function setY(val,el){
+  activeY=val;
+  document.querySelectorAll("#yF .chip").forEach(c=>{c.className="chip";if(c.dataset.y===val)c.classList.add(val==="h"?"on-h":val==="m"?"on-m":val==="l"?"on-l":"on");});
+  applyFilters();
+}
+function setT(val,el){
+  activeT=val;
+  document.querySelectorAll("#tF .chip").forEach(c=>{c.className="chip";if(c.dataset.t===val)c.classList.add("on");});
+  applyFilters();
+}
+
+function applyFilters(){
+  const q=document.getElementById("searchBox").value.toLowerCase().trim();
+  const isFiltering=q||(activeY!=="ALL")||(activeT!=="ALL");
+
+  // Pre-initialize ALL chapters to 0 so zero-match chapters are also hidden
+  const chapterVis={};
+  Object.keys(chapterMeta).forEach(idx=>{ chapterVis[idx]=0; });
+
+  const sectionVis={};
+  Object.keys(sectionMeta).forEach(s=>{ sectionVis[s]=0; });
+
+  topicNodes.forEach(({card, chIdx})=>{
+    const yOk=activeY==="ALL"||card.dataset.yield===activeY;
+    const tOk=activeT==="ALL"||card.dataset.type===activeT;
+    const sOk=!q||card.dataset.search.includes(q);
+    const show=yOk&&tOk&&sOk;
+    card.style.display=show?"":"none";
+    if(show){
+      chapterVis[chIdx]++;
+      const sec=chapterMeta[chIdx].sectionShort;
+      sectionVis[sec]++;
+    }
+  });
+
+  let total=0;
+  Object.entries(chapterVis).forEach(([idx,count])=>{
+    total+=count;
+    const {wrap, labelEl, cntEl}=chapterMeta[idx];
+    wrap.style.display=count===0?"none":"";
+    labelEl.style.display=count===0?"none":"";
+    if(count>0){
+      if(isFiltering) wrap.classList.remove("closed");
+      else wrap.classList.add("closed");
+    }
+    cntEl.textContent=count+" topic"+(count!==1?"s":"");
+  });
+
+  // Hide/show section banners based on whether any chapter in that section is visible
+  Object.entries(sectionVis).forEach(([sec,count])=>{
+    if(sectionMeta[sec]) sectionMeta[sec].style.display=count===0?"none":"";
+  });
+
+  document.getElementById("emptyMsg").style.display=total===0?"block":"none";
+}
+
+build();
+</script>
+</body>
+</html>
